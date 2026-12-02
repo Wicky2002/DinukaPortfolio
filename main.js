@@ -99,7 +99,9 @@
   });
 
   // ----- Photo albums -----
-  // Each album is a horizontal scroll-snap strip. With two or more photos it gets
+  // Each album is a centred scroll-snap gallery: the photo in the middle is marked
+  // .is-active (full size, slow pan-out); neighbours peek in at the sides.
+  // With two or more photos it gets
   // previous/next buttons, a counter, and a slow slideshow that pauses on hover,
   // on keyboard focus, when off-screen, or when the visitor uses the controls.
   // No slideshow at all when the visitor prefers reduced motion.
@@ -116,10 +118,9 @@
       var label = album.querySelector("h3").textContent;
       for (var p = 1; p <= 3; p++) {
         var li = document.createElement("li");
-        li.innerHTML = '<figure><div class="placeholder" role="img"></div><figcaption></figcaption></figure>';
+        li.innerHTML = '<div class="frame"><div class="placeholder" role="img"></div></div>';
         li.querySelector(".placeholder").textContent = "Photo: " + label + " " + p;
         li.querySelector(".placeholder").setAttribute("aria-label", "Photo placeholder: " + label + " " + p);
-        li.querySelector("figcaption").textContent = "Caption";
         track.appendChild(li);
       }
     }
@@ -128,12 +129,15 @@
     if (!slides.length) { album.hidden = true; return false; }
 
     var n = slides.length;
+    // Slide semantics go on the inner frame: list items must keep their listitem role.
     slides.forEach(function (li, i) {
-      li.setAttribute("role", "group");
-      li.setAttribute("aria-roledescription", "slide");
-      li.setAttribute("aria-label", (i + 1) + " of " + n);
+      var frame = li.firstElementChild;
+      if (!frame) return;
+      frame.setAttribute("role", "group");
+      frame.setAttribute("aria-roledescription", "slide");
+      frame.setAttribute("aria-label", (i + 1) + " of " + n);
     });
-    if (n < 2) return true;
+    if (n < 2) { slides[0].classList.add("is-active"); return true; }
 
     var autoplay = !reduceMotion;
     var userPaused = false;
@@ -158,16 +162,41 @@
     track.setAttribute("tabindex", "0");
     track.setAttribute("aria-label", "Photos, use left and right arrow keys to browse");
 
+    // The slide whose centre is closest to the middle of the strip.
     function index() {
-      return Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
+      var mid = track.scrollLeft + track.clientWidth / 2;
+      var best = 0, bestDist = Infinity;
+      slides.forEach(function (li, i) {
+        var d = Math.abs(li.offsetLeft + li.offsetWidth / 2 - mid);
+        if (d < bestDist) { bestDist = d; best = i; }
+      });
+      return best;
     }
-    function goTo(i) {
+    function leftFor(i) {
+      var li = slides[i];
+      return li.offsetLeft - (track.clientWidth - li.offsetWidth) / 2;
+    }
+    function goTo(i, instant) {
       i = (i + n) % n;
-      track.scrollTo({ left: i * track.clientWidth, behavior: reduceMotion ? "auto" : "smooth" });
+      track.scrollTo({ left: leftFor(i), behavior: instant || reduceMotion ? "auto" : "smooth" });
     }
+    var current = -1;
     function updateCount() {
-      count.textContent = (Math.min(index(), n - 1) + 1) + " / " + n;
+      var i = index();
+      count.textContent = (i + 1) + " / " + n;
+      if (i !== current) {
+        if (current >= 0) slides[current].classList.remove("is-active");
+        slides[i].classList.add("is-active");
+        current = i;
+      }
     }
+
+    // Clicking a photo peeking in at the side brings it to the centre.
+    slides.forEach(function (li, i) {
+      li.addEventListener("click", function () {
+        if (i !== current) { setPaused(true); goTo(i); }
+      });
+    });
     function setPaused(paused) {
       userPaused = paused;
       if (!pauseBtn) return;
@@ -214,7 +243,7 @@
     }
 
     window.addEventListener("resize", function () {
-      track.scrollTo({ left: index() * track.clientWidth, behavior: "auto" });
+      if (current >= 0) goTo(current, true);
     });
 
     setPaused(false);

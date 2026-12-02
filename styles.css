@@ -245,7 +245,7 @@ main:focus { outline: none; }
 .hero-photo img,
 .hero-photo .placeholder {
   border-radius: var(--radius);
-  aspect-ratio: 501 / 621;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   width: 100%;
 }
@@ -540,43 +540,84 @@ html:not(:has(#photos .album-track > li)) .nav-photos { display: none; }
   margin-bottom: var(--s3);
 }
 
+/* Centred gallery: the current photo sits in the middle, its neighbours peek
+   in at the sides, smaller and dimmed. The photo in view slowly pans out. */
+.carousel {
+  --slide: 78%;
+  /* On phones the gallery runs to the screen edges. */
+  margin-inline: calc(-1 * var(--gutter));
+}
+@media (min-width: 40em) {
+  .carousel { --slide: 72%; margin-inline: 0; }
+}
+
 .album-track {
   list-style: none;
-  padding: 0;
   margin: 0;
+  padding: var(--s2) calc((100% - var(--slide)) / 2);
   display: flex;
+  gap: var(--s3);
+  position: relative;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
+.album-track > li:not(.is-active) { cursor: pointer; }
 .album-track::-webkit-scrollbar { display: none; }
+.album-track:focus-visible { outline-offset: -2px; }
 
 .album-track > li {
-  flex: 0 0 100%;
+  flex: 0 0 var(--slide);
   min-width: 0;
-  scroll-snap-align: start;
+  scroll-snap-align: center;
+  transform: scale(0.88);
+  opacity: 0.45;
+  transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.6s ease;
+}
+.album-track > li.is-active {
+  transform: none;
+  opacity: 1;
+}
+/* Without JS, or before it runs, show every photo at full strength. */
+html:not(.js) .album-track > li { transform: none; opacity: 1; }
+
+.album-track .frame {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--placeholder);
+  aspect-ratio: 3 / 2;
 }
 
 .album-track img,
 .album-track .placeholder {
+  display: block;
   width: 100%;
-  aspect-ratio: 3 / 2;
+  height: 100%;
   object-fit: cover;
-  border-radius: var(--radius);
-  background: var(--placeholder);
 }
-.album-track figcaption {
-  margin-top: var(--s2);
-  font-size: var(--fs-sm);
-  color: var(--muted);
+.album-track img.contain { object-fit: contain; }
+
+@keyframes pan-out {
+  from { transform: scale(1.12) translate3d(1.5%, 1%, 0); }
+  to   { transform: none; }
+}
+.album-track > li.is-active img:not(.contain) {
+  animation: pan-out 8s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .album-track > li { transition: none; }
+  .album-track > li.is-active img { animation: none; }
 }
 
 .album-controls {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: var(--s2);
   margin-top: var(--s3);
+  position: relative;
 }
 .album-btn {
   min-width: 2.75rem;
@@ -600,7 +641,13 @@ html:not(:has(#photos .album-track > li)) .nav-photos { display: none; }
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-.album-pause { margin-left: auto; }
+.album-pause {
+  position: absolute;
+  right: 0;
+}
+@media (max-width: 39.99em) {
+  .album-pause { right: var(--gutter); }
+}
 
 /* ---------- Publications ---------- */
 .pubs {
@@ -740,6 +787,30 @@ html:not(:has(#photos .album-track > li)) .nav-photos { display: none; }
   font-size: var(--fs-sm);
   color: var(--muted);
   margin-top: 0.125rem;
+}
+
+/* ---------- Text beside a portrait (Leadership, Contact) ---------- */
+.split {
+  display: grid;
+  gap: var(--s5);
+}
+.split-photo {
+  width: 9rem;
+}
+.split-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--placeholder);
+}
+@media (min-width: 40em) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) 11rem;
+    gap: var(--s7);
+    align-items: start;
+  }
+  .split-photo { width: auto; }
 }
 
 /* ---------- Contact ---------- */

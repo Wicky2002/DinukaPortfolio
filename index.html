@@ -95,7 +95,7 @@
     </div>
     <!-- Photo slot: headshot (required). See PHOTOS.md. -->
     <figure class="hero-photo" data-slot="headshot" data-label="Photo: professional headshot">
-      <img src="assets/images/headshot.webp" srcset="assets/images/headshot-360.webp 360w, assets/images/headshot.webp 501w" sizes="(min-width: 40em) 11rem, 7.5rem" alt="Portrait of Dinuka Wickramasinghe" width="501" height="621" fetchpriority="high">
+      <img src="assets/images/headshot.webp" alt="Portrait of Dinuka Wickramasinghe" width="385" height="481" fetchpriority="high">
     </figure>
   </section>
 
@@ -158,8 +158,8 @@
       <h3>ViDocX</h3>
       <p class="project-summary">Spatial-audio PDF access for blind students. An offline system that lets blind students explore textbook pages by sound in English, Sinhala and Tamil.</p>
       <!-- Photo slot: vidocx (optional). Remove `hidden` once the file exists. See PHOTOS.md. -->
-      <figure class="photo" data-slot="vidocx" data-label="Photo: ViDocX classroom session or screenshot" hidden>
-        <img src="assets/images/vidocx.webp" alt="ViDocX in use by students at the Ceylon School for the Deaf and Blind" width="1600" height="1067" loading="lazy" decoding="async">
+      <figure class="photo" data-slot="vidocx" data-label="Photo: ViDocX classroom session or screenshot">
+        <img src="assets/images/vidocx.webp" alt="A student wearing headphones uses ViDocX on a desktop computer while a teacher assists" width="900" height="675" loading="lazy" decoding="async">
       </figure>
       <ul class="results">
         <li><strong>79%</strong> of layout questions answered correctly, against 19% for a screen reader and 9% for an AI summary.</li>
@@ -176,8 +176,8 @@
         <p class="project-meta">AI Challenge Sri Lanka 2026, Impact Excellence Award · Team lead</p>
         <p class="project-summary">Forecast → causal effect → allocation platform behind four role-based portals, on real case data for all 25 districts, with CI on GitHub Actions.</p>
         <!-- Photo slot: denguesentinel (optional). -->
-        <figure class="photo" data-slot="denguesentinel" data-label="Photo: DengueSentinel dashboard screenshot" hidden>
-          <img src="assets/images/denguesentinel.webp" alt="DengueSentinel dashboard showing district forecasts" width="1600" height="1000" loading="lazy" decoding="async">
+        <figure class="photo" data-slot="denguesentinel" data-label="Photo: DengueSentinel dashboard screenshot">
+          <img src="assets/images/denguesentinel.webp" alt="DengueSentinel public portal: a national overview with a district risk map of Sri Lanka and ranked district forecasts" width="1000" height="625" loading="lazy" decoding="async">
         </figure>
         <ul class="results">
           <li>The allocator averts a median <strong>4.2% more cases</strong> at the same budget.</li>
@@ -192,8 +192,8 @@
         <p class="project-meta">ModelX 2.0 · Team lead</p>
         <p class="project-summary">A ten-agent system with a human approval gate before anything reaches the public.</p>
         <!-- Photo slot: atlas (optional). -->
-        <figure class="photo" data-slot="atlas" data-label="Photo: ATLAS screenshot" hidden>
-          <img src="assets/images/atlas.webp" alt="ATLAS coordinator interface" width="1600" height="1000" loading="lazy" decoding="async">
+        <figure class="photo" data-slot="atlas" data-label="Photo: ATLAS screenshot">
+          <img src="assets/images/atlas.webp" alt="ATLAS decisions screen: two evacuation alerts waiting for a person to approve or reject them" width="960" height="600" loading="lazy" decoding="async">
         </figure>
         <ul class="results">
           <li>Field-report reader F1 <strong>0.948</strong>, against 0.648 for the keyword baseline.</li>
@@ -307,16 +307,17 @@
         <!-- TODO(Dinuka): add the author list (your name in <strong>) and DOI once assigned. -->
       </li>
       <li class="pub">
-        <!-- TODO(Dinuka): the CVs give a DOI but no status label; "Published" assumed from the IEEE Xplore DOI — confirm. Add author list. -->
         <p class="pub-status status-published">Published</p>
         <p class="pub-title">Bridging Sensory Frontiers: A Spatio-Semantic Framework for Context-Aware Assistive Technology for the Deaf and Blind</p>
+        <!-- TODO(Dinuka): the IEEE Xplore screenshot cuts off after "Smita"; replace "et al." with the remaining authors. -->
+        <p class="pub-authors">Sumudu Ratnayake, <strong>Dinuka Wickramasinghe</strong>, Dharani Abeysinghe, Kaneeka Vidanage, Sabyasachi Bhattacharyya, et al.</p>
         <p class="pub-venue">ICCUBEA 2026, IEEE Xplore. <a href="https://doi.org/10.1109/ICCUBEA69821.2026.11702054" target="_blank" rel="noopener">doi:10.1109/ICCUBEA69821.2026.11702054</a></p>
       </li>
       <li class="pub">
-        <!-- TODO(Dinuka): "Published" assumed from the CRC Press DOI — confirm. Add author list. -->
         <p class="pub-status status-published">Published</p>
         <p class="pub-title">AI-Driven Inclusive Digital Infrastructure: A Unified Cognitive Load Framework for Accessible Smart Education in Sustainable Cities</p>
-        <p class="pub-venue">Book chapter, CRC Press (Taylor &amp; Francis); presented at ICDS 2025 (International Conference on Digital Solutions), India. <a href="https://doi.org/10.1201/9781003743774" target="_blank" rel="noopener">doi:10.1201/9781003743774</a></p>
+        <p class="pub-authors"><strong>Dinuka Wickramasinghe</strong>, Sumudu Ratnayake, Kaneeka Vidanage, Dharani Abeysinghe, Sabyasachi Bhattacharyya</p>
+        <p class="pub-venue">Book chapter in <em>Sustainable Developments in Computer Engineering, Green Technology and Smart Systems</em>, Vol. 2, CRC Press (Taylor &amp; Francis), 2026; presented at ICDS 2025 (International Conference on Digital Solutions), India. <a href="https://doi.org/10.1201/9781003743774" target="_blank" rel="noopener">doi:10.1201/9781003743774</a></p>
       </li>
       <li class="pub">
         <!-- TODO(Dinuka): the CVs give no status for this paper. Add one (e.g. Presented / Published) if you want it shown. -->
@@ -332,10 +333,11 @@
     </ol>
 
     <h3 class="subhead">18th International Research Conference (IRC), KDU</h3>
-    <!-- Full titles taken from the previous version of the site. TODO(Dinuka): confirm titles, year (2025), and add author lists. -->
+    <!-- Green-cloud title and authors are from the conference poster; the other two titles are from the previous site. TODO(Dinuka): confirm the other two titles and the year (2025), and add their author lists. -->
     <ol class="pubs pubs-compact">
       <li class="pub">
-        <p class="pub-title">Unified Framework for SLA-Aware and Carbon-Conscious Green Cloud Computing</p>
+        <p class="pub-title">A Unified Framework for SLA-Aware and Carbon-Conscious Green Cloud Computing: A Holistic Approach to Sustainable Infrastructure Optimization</p>
+        <p class="pub-authors">S.I.L. Ratnayake, <strong>D.N. Wickramasinghe</strong></p>
         <p class="pub-venue">18th IRC, KDU, 2025.</p>
       </li>
       <li class="pub">
@@ -397,6 +399,7 @@
         <li><span class="aw-name">Runner-up — Gen AI Hackathon 2026</span> <span class="aw-org">Veracity Group · Veracity</span></li>
         <li><span class="aw-name">Runner-up — Code With WIE 2026</span> <span class="aw-org">IEEE WIE Sri Lanka</span></li>
         <li><span class="aw-name">Runner-up — Code With WIE 2025</span> <span class="aw-org">IEEE WIE Sri Lanka · CareSync</span></li>
+        <!-- TODO(Dinuka): the CVs say "Innov8x"; the event photo says "InnovateX". Confirm the spelling. -->
         <li><span class="aw-name">Runner-up — Innov8x University Edition 2025</span> <span class="aw-org">Zebra Technologies</span></li>
       </ul>
     </div>
@@ -471,6 +474,7 @@
   <section class="section wrap" id="leadership" aria-labelledby="leadership-h">
     <h2 id="leadership-h">Leadership &amp; debating</h2>
 
+    <div class="split">
     <ul class="roles">
       <li>
         <p class="role-title">Chairperson, IEEE Computer Society Student Branch Chapter, KDU</p>
@@ -500,6 +504,10 @@
         <p class="role-meta">Debater 2016 – 2020 · Secretary 2019 – 2020</p>
       </li>
     </ul>
+    <figure class="split-photo">
+      <img src="assets/images/portrait-blazer.webp" alt="Dinuka smiling, in a blazer and tie" width="692" height="865" loading="lazy" decoding="async">
+    </figure>
+    </div>
   </section>
 
   <!-- ============ PHOTOS ============ -->
@@ -513,6 +521,15 @@
       <h3 id="album-competitions-h">Competitions</h3>
       <div class="carousel" role="region" aria-roledescription="carousel" aria-labelledby="album-competitions-h">
         <ul class="album-track">
+          <li><div class="frame"><img src="assets/images/competitions/tensorforge-2026.webp" alt="Team on stage with the TensorForge 2.0 champions award" width="900" height="600" loading="lazy" decoding="async"></div></li>
+          <li><div class="frame"><img src="assets/images/competitions/ai-challenge-2026.webp" alt="Receiving the Impact Excellence Award at AI Challenge Sri Lanka 2026" width="900" height="675" loading="lazy" decoding="async"></div></li>
+          <li><div class="frame"><img src="assets/images/competitions/codesplash-2026.webp" alt="Team with the CodeSplash champions board" width="900" height="600" loading="lazy" decoding="async"></div></li>
+          <li><div class="frame"><img src="assets/images/competitions/codesplash-2026-pitch.webp" alt="Presenting a multi-agent system to judges at CodeSplash" width="900" height="600" loading="lazy" decoding="async"></div></li>
+          <li><div class="frame"><img src="assets/images/competitions/tourism-2026.webp" alt="Receiving an award on stage at World Tourism Day 2026" width="900" height="675" loading="lazy" decoding="async"></div></li>
+          <li><div class="frame"><img src="assets/images/competitions/code-with-wie-2026.webp" alt="Receiving the first runner-up certificate at Code With WIE" width="900" height="675" loading="lazy" decoding="async"></div></li>
+          <li><div class="frame"><img src="assets/images/competitions/rootcode-2026.webp" alt="Working with the team at the Rootcode Tech Triathlon" width="900" height="600" loading="lazy" decoding="async"></div></li>
+          <li><div class="frame"><img src="assets/images/competitions/rootcode-finale.webp" alt="Receiving a certificate at the Rootcode Tech Triathlon grand finale" width="900" height="600" loading="lazy" decoding="async"></div></li>
+          <li><div class="frame"><img src="assets/images/competitions/innovatex.webp" alt="Team holding the first runners-up board at InnovateX" width="692" height="922" class="contain" loading="lazy" decoding="async"></div></li>
         </ul>
       </div>
     </div>
@@ -521,6 +538,12 @@
       <h3 id="album-research-h">Research</h3>
       <div class="carousel" role="region" aria-roledescription="carousel" aria-labelledby="album-research-h">
         <ul class="album-track">
+          <li><div class="frame"><img src="assets/images/research/irc-kdu.webp" alt="Receiving a certificate at the 18th International Research Conference, KDU" width="900" height="599" loading="lazy" decoding="async"></div></li>
+          <li><div class="frame"><img src="assets/images/research/irc-poster.webp" alt="Research poster on SLA-aware, carbon-conscious green cloud computing" width="900" height="600" class="contain" loading="lazy" decoding="async"></div></li>
+          <li><div class="frame"><img src="assets/images/research/iccubea-xplore.webp" alt="IEEE Xplore page for the paper Bridging Sensory Frontiers" width="1460" height="707" class="contain" loading="lazy" decoding="async"></div></li>
+          <li><div class="frame"><img src="assets/images/research/crc-chapter.webp" alt="CRC Press page for the chapter AI-Driven Inclusive Digital Infrastructure" width="981" height="627" class="contain" loading="lazy" decoding="async"></div></li>
+          <li><div class="frame"><img src="assets/images/research/presentation.webp" alt="Slides on dynamic mode switching shown during an online paper presentation" width="1600" height="855" class="contain" loading="lazy" decoding="async"></div></li>
+          <li><div class="frame"><img src="assets/images/research/yscmr-2026.webp" alt="Online presentation session at YSCMR 2026" width="900" height="473" class="contain" loading="lazy" decoding="async"></div></li>
         </ul>
       </div>
     </div>
@@ -529,6 +552,11 @@
       <h3 id="album-leadership-h">Volunteering &amp; leadership</h3>
       <div class="carousel" role="region" aria-roledescription="carousel" aria-labelledby="album-leadership-h">
         <ul class="album-track">
+          <li><div class="frame"><img src="assets/images/leadership/agm-welcome.webp" alt="Giving the welcome address at Exordium ’26, the IEEE KDU annual general meeting" width="692" height="922" class="contain" loading="lazy" decoding="async"></div></li>
+          <li><div class="frame"><img src="assets/images/leadership/agm-team.webp" alt="Committee group photo at Exordium ’26" width="900" height="675" loading="lazy" decoding="async"></div></li>
+          <li><div class="frame"><img src="assets/images/leadership/respawn.webp" alt="Participants at the Respawn gaming event" width="900" height="678" loading="lazy" decoding="async"></div></li>
+          <li><div class="frame"><img src="assets/images/leadership/classroom.webp" alt="Students in a classroom session" width="692" height="922" class="contain" loading="lazy" decoding="async"></div></li>
+          <li><div class="frame"><img src="assets/images/leadership/outreach.webp" alt="Dinuka outdoors with schoolchildren" width="692" height="922" class="contain" loading="lazy" decoding="async"></div></li>
         </ul>
       </div>
     </div>
@@ -537,6 +565,10 @@
       <h3 id="album-work-h">Work</h3>
       <div class="carousel" role="region" aria-roledescription="carousel" aria-labelledby="album-work-h">
         <ul class="album-track">
+          <li><div class="frame"><img src="assets/images/work/choreo-team.webp" alt="Choreo Labs team group photo" width="900" height="600" loading="lazy" decoding="async"></div></li>
+          <li><div class="frame"><img src="assets/images/work/choreo-booth.webp" alt="Colleagues at a Choreo Labs photo booth" width="900" height="675" loading="lazy" decoding="async"></div></li>
+          <li><div class="frame"><img src="assets/images/work/choreo-sign.webp" alt="Dinuka in front of the Choreo Labs sign" width="692" height="922" class="contain" loading="lazy" decoding="async"></div></li>
+          <li><div class="frame"><img src="assets/images/work/choreo-colleague.webp" alt="Dinuka with a colleague at Choreo Labs" width="900" height="675" loading="lazy" decoding="async"></div></li>
         </ul>
       </div>
     </div>
@@ -545,12 +577,19 @@
   <!-- ============ CONTACT ============ -->
   <section class="section wrap" id="contact" aria-labelledby="contact-h">
     <h2 id="contact-h">Contact</h2>
+    <div class="split">
+    <div>
     <p>Email is the fastest way to get in touch.</p>
     <ul class="contact-list">
       <li><span class="label">Email</span> <a href="mailto:dinukaw2002@gmail.com">dinukaw2002@gmail.com</a></li>
       <li><span class="label">LinkedIn</span> <a href="https://www.linkedin.com/in/dinuka-wickramasinghe-70b111248/" target="_blank" rel="noopener">dinuka-wickramasinghe</a></li>
       <li><span class="label">GitHub</span> <a href="https://github.com/Wicky2002" target="_blank" rel="noopener">Wicky2002</a></li>
     </ul>
+    </div>
+    <figure class="split-photo">
+      <img src="assets/images/portrait-casual.webp" alt="Dinuka sitting at a café table, smiling" width="692" height="865" loading="lazy" decoding="async">
+    </figure>
+    </div>
   </section>
 </main>
 
