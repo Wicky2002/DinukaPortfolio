@@ -27,7 +27,7 @@
     document.addEventListener("click", function (e) {
       if (list.classList.contains("is-open") && !e.target.closest(".site-header")) setMenu(false);
     });
-    window.matchMedia("(min-width: 52em)").addEventListener("change", function () {
+    window.matchMedia("(min-width: 60em)").addEventListener("change", function () {
       setMenu(false);
     });
   }
@@ -97,6 +97,151 @@
     if (img.complete && img.naturalWidth === 0) fail();
     else img.addEventListener("error", fail);
   });
+
+  // ----- Photo albums -----
+  // Each album is a horizontal scroll-snap strip. With two or more photos it gets
+  // previous/next buttons, a counter, and a slow slideshow that pauses on hover,
+  // on keyboard focus, when off-screen, or when the visitor uses the controls.
+  // No slideshow at all when the visitor prefers reduced motion.
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var previewSlots = /[?&]slots\b/.test(window.location.search);
+  var INTERVAL = 6000;
+
+  function initAlbum(album) {
+    var track = album.querySelector(".album-track");
+    var carousel = album.querySelector(".carousel");
+    if (!track || !carousel) return false;
+
+    if (previewSlots && !track.querySelector("li")) {
+      var label = album.querySelector("h3").textContent;
+      for (var p = 1; p <= 3; p++) {
+        var li = document.createElement("li");
+        li.innerHTML = '<figure><div class="placeholder" role="img"></div><figcaption></figcaption></figure>';
+        li.querySelector(".placeholder").textContent = "Photo: " + label + " " + p;
+        li.querySelector(".placeholder").setAttribute("aria-label", "Photo placeholder: " + label + " " + p);
+        li.querySelector("figcaption").textContent = "Caption";
+        track.appendChild(li);
+      }
+    }
+
+    var slides = Array.prototype.filter.call(track.children, function (c) { return c.tagName === "LI"; });
+    if (!slides.length) { album.hidden = true; return false; }
+
+    var n = slides.length;
+    slides.forEach(function (li, i) {
+      li.setAttribute("role", "group");
+      li.setAttribute("aria-roledescription", "slide");
+      li.setAttribute("aria-label", (i + 1) + " of " + n);
+    });
+    if (n < 2) return true;
+
+    var autoplay = !reduceMotion;
+    var userPaused = false;
+    var hovering = false;
+    var focused = false;
+    var onScreen = false;
+
+    var controls = document.createElement("div");
+    controls.className = "album-controls";
+    controls.innerHTML =
+      '<button type="button" class="album-btn" aria-label="Previous photo">&larr;</button>' +
+      '<span class="album-count"></span>' +
+      '<button type="button" class="album-btn" aria-label="Next photo">&rarr;</button>' +
+      (autoplay ? '<button type="button" class="album-btn album-pause"></button>' : "");
+    carousel.appendChild(controls);
+
+    var btns = controls.querySelectorAll(".album-btn");
+    var prev = btns[0], next = btns[1];
+    var pauseBtn = controls.querySelector(".album-pause");
+    var count = controls.querySelector(".album-count");
+
+    track.setAttribute("tabindex", "0");
+    track.setAttribute("aria-label", "Photos, use left and right arrow keys to browse");
+
+    function index() {
+      return Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
+    }
+    function goTo(i) {
+      i = (i + n) % n;
+      track.scrollTo({ left: i * track.clientWidth, behavior: reduceMotion ? "auto" : "smooth" });
+    }
+    function updateCount() {
+      count.textContent = (Math.min(index(), n - 1) + 1) + " / " + n;
+    }
+    function setPaused(paused) {
+      userPaused = paused;
+      if (!pauseBtn) return;
+      pauseBtn.textContent = paused ? "Play" : "Pause";
+      pauseBtn.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+      // Announce changes only when the visitor is driving the album.
+      count.setAttribute("aria-live", paused ? "polite" : "off");
+    }
+
+    function manual(step) {
+      setPaused(true);
+      goTo(index() + step);
+    }
+
+    prev.addEventListener("click", function () { manual(-1); });
+    next.addEventListener("click", function () { manual(1); });
+    if (pauseBtn) pauseBtn.addEventListener("click", function () { setPaused(!userPaused); });
+
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); manual(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); manual(-1); }
+    });
+    track.addEventListener("pointerdown", function () { setPaused(true); });
+    track.addEventListener("wheel", function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) setPaused(true); }, { passive: true });
+
+    var ticking = false;
+    track.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { updateCount(); ticking = false; });
+    }, { passive: true });
+
+    carousel.addEventListener("mouseenter", function () { hovering = true; });
+    carousel.addEventListener("mouseleave", function () { hovering = false; });
+    carousel.addEventListener("focusin", function () { focused = true; });
+    carousel.addEventListener("focusout", function (e) {
+      if (!carousel.contains(e.relatedTarget)) focused = false;
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        onScreen = entries[0].isIntersecting;
+      }, { threshold: 0.5 }).observe(track);
+    }
+
+    window.addEventListener("resize", function () {
+      track.scrollTo({ left: index() * track.clientWidth, behavior: "auto" });
+    });
+
+    setPaused(false);
+    if (!autoplay) count.setAttribute("aria-live", "polite");
+    updateCount();
+
+    if (autoplay) {
+      setInterval(function () {
+        if (userPaused || hovering || focused || !onScreen || document.hidden) return;
+        goTo(index() + 1);
+      }, INTERVAL);
+    }
+    return true;
+  }
+
+  var albumSection = document.getElementById("photos");
+  if (albumSection) {
+    var anyAlbum = false;
+    albumSection.querySelectorAll(".album").forEach(function (a) {
+      if (initAlbum(a)) anyAlbum = true;
+    });
+    if (!anyAlbum) {
+      albumSection.hidden = true;
+      var navItem = document.querySelector(".nav-photos");
+      if (navItem) navItem.hidden = true;
+    }
+  }
 
   // ----- Footer year -----
   var year = document.getElementById("year");

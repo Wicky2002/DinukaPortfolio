@@ -71,6 +71,7 @@
         <li><a href="#writing">Writing</a></li>
         <li><a href="#awards">Awards</a></li>
         <li><a href="#education">Education</a></li>
+        <li class="nav-photos"><a href="#photos">Photos</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -113,10 +114,6 @@
           <li>Added message broker support and improved WebSocket support for event-driven integrations.</li>
           <li>Tested the generated integrations with n8n workflows.</li>
         </ul>
-        <!-- Photo slot: choreo-labs (optional). Remove `hidden` once the file exists. See PHOTOS.md. -->
-        <figure class="photo" data-slot="choreo-labs" data-label="Photo: Choreo Labs (WSO2) internship" hidden>
-          <img src="assets/images/choreo-labs.webp" alt="Dinuka with the Choreo Labs Integration Team" width="1600" height="1067" loading="lazy" decoding="async">
-        </figure>
       </div>
     </article>
 
@@ -350,11 +347,6 @@
         <p class="pub-venue">18th IRC, KDU, 2025.</p>
       </li>
     </ol>
-
-    <!-- Photo slot: research (optional). -->
-    <figure class="photo" data-slot="research" data-label="Photo: presenting research (ICCUBEA / ICDS)" hidden>
-      <img src="assets/images/research.webp" alt="Dinuka presenting research at a conference" width="1600" height="1067" loading="lazy" decoding="async">
-    </figure>
   </section>
 
   <!-- ============ WRITING ============ -->
@@ -439,26 +431,6 @@
         <li><span class="aw-name">IEEEXtreme 2024 — global participant</span> <span class="aw-org">IEEE</span></li>
       </ul>
     </div>
-
-    <!-- Optional award photos. Each one is hidden until its file exists — remove `hidden` after adding it. See PHOTOS.md. -->
-    <div class="gallery">
-      <figure class="photo" data-slot="award-tensorforge" data-label="Photo: TensorForge 2026 win" hidden>
-        <img src="assets/images/award-tensorforge.webp" alt="Team ClapTac receiving the TensorForge 2026 championship" width="1600" height="1067" loading="lazy" decoding="async">
-        <figcaption>TensorForge 2026, Champions</figcaption>
-      </figure>
-      <figure class="photo" data-slot="award-ai-challenge" data-label="Photo: AI Challenge Sri Lanka 2026 award" hidden>
-        <img src="assets/images/award-ai-challenge.webp" alt="DengueSentinel team receiving the Impact Excellence Award at AI Challenge Sri Lanka 2026" width="1600" height="1067" loading="lazy" decoding="async">
-        <figcaption>AI Challenge Sri Lanka 2026, Impact Excellence Award</figcaption>
-      </figure>
-      <figure class="photo" data-slot="award-codesplash" data-label="Photo: CodeSplash 2026 win" hidden>
-        <img src="assets/images/award-codesplash.webp" alt="Team receiving the CodeSplash Agentic AI Hackathon 2026 championship" width="1600" height="1067" loading="lazy" decoding="async">
-        <figcaption>CodeSplash Agentic AI Hackathon 2026, Champions</figcaption>
-      </figure>
-      <figure class="photo" data-slot="award-genai" data-label="Photo: Gen AI Hackathon 2026" hidden>
-        <img src="assets/images/award-genai.webp" alt="Veracity team at the Gen AI Hackathon 2026" width="1600" height="1067" loading="lazy" decoding="async">
-        <figcaption>Gen AI Hackathon 2026, Runner-up</figcaption>
-      </figure>
-    </div>
   </section>
 
   <!-- ============ EDUCATION ============ -->
@@ -528,16 +500,45 @@
         <p class="role-meta">Debater 2016 – 2020 · Secretary 2019 – 2020</p>
       </li>
     </ul>
+  </section>
 
-    <div class="gallery">
-      <figure class="photo" data-slot="ieee-cs" data-label="Photo: IEEE CS KDU volunteering" hidden>
-        <img src="assets/images/ieee-cs.webp" alt="IEEE Computer Society Student Branch Chapter event at KDU" width="1600" height="1067" loading="lazy" decoding="async">
-        <figcaption>IEEE Computer Society, KDU</figcaption>
-      </figure>
-      <figure class="photo" data-slot="debating" data-label="Photo: debating" hidden>
-        <img src="assets/images/debating.webp" alt="D. S. Senanayake College debating team" width="1600" height="1067" loading="lazy" decoding="async">
-        <figcaption>Debating</figcaption>
-      </figure>
+  <!-- ============ PHOTOS ============ -->
+  <!-- Photo albums. An album with no photos is hidden, and so is this whole section (and its nav link)
+       until at least one album has a photo. To add a photo, copy the example <li> from PHOTOS.md
+       into the album's <ul class="album-track">. -->
+  <section class="section wrap albums" id="photos" aria-labelledby="photos-h">
+    <h2 id="photos-h">Photos</h2>
+
+    <div class="album" data-album="competitions">
+      <h3 id="album-competitions-h">Competitions</h3>
+      <div class="carousel" role="region" aria-roledescription="carousel" aria-labelledby="album-competitions-h">
+        <ul class="album-track">
+        </ul>
+      </div>
+    </div>
+
+    <div class="album" data-album="research">
+      <h3 id="album-research-h">Research</h3>
+      <div class="carousel" role="region" aria-roledescription="carousel" aria-labelledby="album-research-h">
+        <ul class="album-track">
+        </ul>
+      </div>
+    </div>
+
+    <div class="album" data-album="leadership">
+      <h3 id="album-leadership-h">Volunteering &amp; leadership</h3>
+      <div class="carousel" role="region" aria-roledescription="carousel" aria-labelledby="album-leadership-h">
+        <ul class="album-track">
+        </ul>
+      </div>
+    </div>
+
+    <div class="album" data-album="work">
+      <h3 id="album-work-h">Work</h3>
+      <div class="carousel" role="region" aria-roledescription="carousel" aria-labelledby="album-work-h">
+        <ul class="album-track">
+        </ul>
+      </div>
     </div>
   </section>
 

@@ -151,6 +151,8 @@ main:focus { outline: none; }
   border-bottom: 1px solid var(--rule);
 }
 
+.site-header .wrap { max-width: calc(62rem + 2 * var(--gutter)); }
+
 .header-inner {
   display: flex;
   align-items: center;
@@ -198,7 +200,7 @@ main:focus { outline: none; }
 
 /* Mobile menu: a simple panel under the header. Without JS the toggle is
    hidden and the list wraps below the name. */
-@media (max-width: 51.99em) {
+@media (max-width: 59.99em) {
   .js .nav-list {
     display: none;
     position: absolute;
@@ -223,9 +225,9 @@ main:focus { outline: none; }
   html:not(.js) .nav-list { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); }
 }
 
-@media (min-width: 52em) {
+@media (min-width: 60em) {
   .nav-toggle { display: none; }
-  .nav-list { display: flex; gap: var(--s5); }
+  .nav-list { display: flex; gap: 1.25rem; }
 }
 
 /* ---------- Hero ---------- */
@@ -526,16 +528,79 @@ h1 {
   text-align: center;
 }
 
-.gallery { display: none; }
-.gallery:has(> figure:not([hidden])) {
-  display: grid;
-  gap: var(--s4);
-  margin-top: var(--s6);
+/* ---------- Photo albums ---------- */
+/* Empty albums, and the whole section, stay hidden until a photo is added. */
+.album:not(:has(.album-track > li)),
+.albums:not(:has(.album-track > li)),
+html:not(:has(#photos .album-track > li)) .nav-photos { display: none; }
+
+.album + .album { margin-top: var(--s7); }
+.album h3 {
+  font-size: var(--fs-md);
+  margin-bottom: var(--s3);
 }
-@media (min-width: 40em) {
-  .gallery:has(> figure:not([hidden])) { grid-template-columns: 1fr 1fr; }
+
+.album-track {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
-.gallery .photo { margin-top: 0; }
+.album-track::-webkit-scrollbar { display: none; }
+
+.album-track > li {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.album-track img,
+.album-track .placeholder {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--placeholder);
+}
+.album-track figcaption {
+  margin-top: var(--s2);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.album-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+.album-btn {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 var(--s3);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.album-btn:hover { color: var(--accent); border-color: var(--accent); }
+.album-count {
+  min-width: 3.5rem;
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.album-pause { margin-left: auto; }
 
 /* ---------- Publications ---------- */
 .pubs {
@@ -704,7 +769,7 @@ h1 {
 
 /* ---------- Print ---------- */
 @media print {
-  .site-header, .skip-link, .actions, .show-all, .gallery, .photo { display: none !important; }
+  .site-header, .skip-link, .actions, .show-all, .albums, .photo { display: none !important; }
   .is-collapsed > .is-extra { display: list-item !important; }
   body { background: #fff; color: #000; }
 }

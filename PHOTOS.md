@@ -1,47 +1,69 @@
 # Photos
 
-Every photo slot on the site, where to save the file, and what it should show.
+Where photos go on the site and how to add them.
 Use real photos or real screenshots only — no stock or AI-generated images.
 
-## How slots work
+**Easiest way:** drop originals into `photos-inbox/<album>/` (git-ignored) with a file name or a
+`notes.txt` saying what each one shows, and ask Claude to add them. The steps below are for doing it by hand.
 
-- **Format:** save as `.webp` (quality around 80). If you have a JPG or PNG, convert it, for example
-  with [Squoosh](https://squoosh.app) or `cwebp -q 80 input.jpg -o output.webp`.
-- **Optional slots are hidden until you switch them on.** After saving the file, open `index.html`,
-  find the `<figure ... data-slot="NAME" ... hidden>` line for that slot and delete the word `hidden`.
-  This keeps the page from requesting files that don't exist (no 404s, no console errors).
-- **Update the alt text** on the `<img>` inside the figure so it describes what your photo actually shows.
-- **Preview every slot:** open the site with `?slots` on the end of the URL
-  (for example `http://localhost:8000/?slots`). Each empty slot appears as a grey box with its label.
-- If a photo has a different aspect ratio than listed, update the `width` and `height` attributes on
-  its `<img>` to the photo's real pixel size so the layout does not shift while it loads.
+## 1. Photo albums (Photos section)
 
-## Slots
+Four albums, each a slideshow. An album with no photos is hidden; the whole Photos section and
+its nav link stay hidden until at least one album has a photo. With one photo an album shows a
+single image; with two or more it gets previous/next buttons, a counter, and a slow slideshow
+(6 s per photo) that pauses on hover, focus or interaction, and is turned off for visitors who
+prefer reduced motion.
+
+| Album (`data-album`) | Folder for files | Suggested count | What to include |
+|---|---|---|---|
+| `competitions` | `assets/images/competitions/` | 4–8 | Award moments: TensorForge 2026, AI Challenge Sri Lanka 2026, CodeSplash 2026, Gen AI Hackathon 2026, Tourism Startup 2026, Code With WIE, Innov8x, Rootcode, Codefest |
+| `research` | `assets/images/research/` | 2–4 | Presenting at ICCUBEA 2026, ICDS 2025, YSCMR 2026 or KDU IRC; poster or certificate |
+| `leadership` | `assets/images/leadership/` | 3–5 | IEEE Computer Society KDU events you led as Chairperson; IEEE SB and BCS events |
+| `work` | `assets/images/work/` | 2–4 | Choreo Labs (WSO2) team or office, release screenshots, ClapTac |
+
+**Size:** landscape 3:2, at least 1600×1067, saved as `.webp` (quality ~80). Photos with other
+shapes are cropped to 3:2 to keep the slideshow steady; for a portrait photo, add
+`style="object-position: center 30%"` to its `<img>` to choose what stays in frame.
+
+**To add a photo,** save the file, then paste this into the album's `<ul class="album-track">` in
+`index.html` (photos show in the order listed — put the newest first):
+
+```html
+<li>
+  <figure>
+    <img src="assets/images/competitions/tensorforge-2026.webp"
+         alt="Team receiving the TensorForge 2026 championship trophy on stage"
+         width="1600" height="1067" loading="lazy" decoding="async">
+    <figcaption>TensorForge 2026 — Champions</figcaption>
+  </figure>
+</li>
+```
+
+Set `width` and `height` to the file's real pixel size. Write `alt` text describing what is in the photo.
+
+## 2. Fixed photo slots
 
 | Slot (`data-slot`) | Save as | What it should show | Aspect ratio · minimum size | Required? |
 |---|---|---|---|---|
-| `headshot` | `assets/images/headshot.webp` | Professional head-and-shoulders portrait, plain or softly blurred background, facing the camera. **Currently filled with your old site's photo (501×621, below the recommended size) — replace with a larger one.** If you change the size, update `width`/`height` on the hero `<img>` and `aspect-ratio` on `.hero-photo img` in `styles.css`. | 4:5 · 800×1000 | **Required** (shows a grey placeholder if the file is missing) |
-| `choreo-labs` | `assets/images/choreo-labs.webp` | Internship at Choreo Labs (WSO2): you with the Integration Team, at the office, or a screenshot of the asyncapi-tools GA release / webhook packages on the WSO2 Integrator store. | 3:2 · 1600×1067 | Optional |
-| `vidocx` | `assets/images/vidocx.webp` | ViDocX in use at the Ceylon School for the Deaf and Blind (with permission from the school and students), or a clear screenshot of the system. | 3:2 · 1600×1067 | Optional |
-| `denguesentinel` | `assets/images/denguesentinel.webp` | DengueSentinel dashboard screenshot (forecast or allocation view). | 16:10 · 1600×1000 | Optional |
-| `atlas` | `assets/images/atlas.webp` | ATLAS screenshot — ideally the human approval step. | 16:10 · 1600×1000 | Optional |
-| `safepassage` | `assets/images/safepassage.webp` | SafePassage LK screenshot showing a checked job post and its red flags. | 16:10 · 1600×1000 | Optional |
-| `veracity` | `assets/images/veracity.webp` | Veracity screenshot (agent loop or outreach results). | 16:10 · 1600×1000 | Optional |
-| `research` | `assets/images/research.webp` | You presenting a paper (ICCUBEA 2026, ICDS 2025, YSCMR or KDU IRC). | 3:2 · 1600×1067 | Optional |
-| `award-tensorforge` | `assets/images/award-tensorforge.webp` | TensorForge 2026 — team receiving the championship. | 3:2 · 1600×1067 | Optional |
-| `award-ai-challenge` | `assets/images/award-ai-challenge.webp` | AI Challenge Sri Lanka 2026 — Impact Excellence Award (DengueSentinel). | 3:2 · 1600×1067 | Optional |
-| `award-codesplash` | `assets/images/award-codesplash.webp` | CodeSplash Agentic AI Hackathon 2026 — championship. | 3:2 · 1600×1067 | Optional |
-| `award-genai` | `assets/images/award-genai.webp` | Gen AI Hackathon 2026 — runner-up (Veracity). | 3:2 · 1600×1067 | Optional |
-| `ieee-cs` | `assets/images/ieee-cs.webp` | IEEE Computer Society Student Branch Chapter, KDU — an event you led as Chairperson. | 3:2 · 1600×1067 | Optional |
-| `debating` | `assets/images/debating.webp` | Debating — coaching the D. S. Senanayake College team, or a tournament photo. | 3:2 · 1600×1067 | Optional |
+| `headshot` | `assets/images/headshot.webp` (+ `headshot-360.webp`, 360 px wide) | Head-and-shoulders portrait, plain or softly blurred background, facing the camera. **Currently your old site's photo (501×621) — replace with a larger one.** If the size changes, update `width`/`height`/`srcset` on the hero `<img>` and `aspect-ratio` on `.hero-photo img` in `styles.css`. | 4:5 · 800×1000 | **Required** (grey placeholder if missing) |
+| `vidocx` | `assets/images/vidocx.webp` | ViDocX in use at the Ceylon School for the Deaf and Blind (with permission), or a clear screenshot. | 3:2 · 1600×1067 | Optional |
+| `denguesentinel` | `assets/images/denguesentinel.webp` | Dashboard screenshot (forecast or allocation view). | 16:10 · 1600×1000 | Optional |
+| `atlas` | `assets/images/atlas.webp` | Screenshot, ideally the human approval step. | 16:10 · 1600×1000 | Optional |
+| `safepassage` | `assets/images/safepassage.webp` | A checked job post with its red flags explained. | 16:10 · 1600×1000 | Optional |
+| `veracity` | `assets/images/veracity.webp` | Agent loop or outreach results. | 16:10 · 1600×1000 | Optional |
 
-The award photos and the IEEE/debating photos sit in small two-column galleries. A gallery only
-appears once at least one of its photos is switched on, so the layout looks finished with none,
-one, or all of them filled.
+Optional slots carry `hidden` until switched on, so the page never requests a missing file
+(no 404s or console errors). After saving the file, delete `hidden` from that slot's
+`<figure ... data-slot="NAME" ... hidden>` line and update its `alt` text.
+
+## Previewing
+
+Open the site with `?slots` on the URL (for example `http://localhost:8000/?slots`) to see every
+empty slot as a grey labelled box and every empty album with three sample placeholders.
 
 ## Already done
 
 | File | What it is |
 |---|---|
-| `assets/og-image.png` | 1200×630 share image (text only, set in the site's typefaces). Used for Open Graph and Twitter cards. |
+| `assets/og-image.png` | 1200×630 share image (text only, set in the site's typefaces). |
 | `assets/favicon.svg`, `assets/favicon-32.png`, `assets/apple-touch-icon.png` | "DW" monogram icons. |
