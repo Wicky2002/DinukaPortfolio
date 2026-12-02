@@ -1,1482 +1,562 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- Primary Meta Tags -->
-    <title>Dinuka Wickramasinghe | Computer Science Student & AI Developer</title>
-    <meta name="title" content="Dinuka Wickramasinghe | Computer Science Student & AI Developer">
-    <meta name="description" content="Computer Science undergraduate at KDU specializing in AI, machine learning, and intelligent automation. Dean's List Awardee with expertise in Python, agentic AI workflows, and accessibility-driven systems.">
-    <meta name="keywords" content="Dinuka Wickramasinghe, Computer Science, AI Developer, Machine Learning, Python, KDU, Agentic AI, Cybersecurity, Full Stack Developer">
-    <meta name="author" content="Dinuka Wickramasinghe">
-    <meta name="robots" content="index, follow">
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://dinukawickramasinghe.com/">
-    <meta property="og:title" content="Dinuka Wickramasinghe | Computer Science Student & AI Developer">
-    <meta property="og:description" content="Computer Science undergraduate specializing in AI, machine learning, and intelligent automation. Dean's List Awardee with proven expertise in real-world AI applications.">
-    <meta property="og:image" content="https://dinukawickramasinghe.com/images/profile.jpg">
-    
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://dinukawickramasinghe.com/">
-    <meta property="twitter:title" content="Dinuka Wickramasinghe | Computer Science Student & AI Developer">
-    <meta property="twitter:description" content="Computer Science undergraduate specializing in AI, machine learning, and intelligent automation.">
-    <meta property="twitter:image" content="https://dinukawickramasinghe.com/images/profile.jpg">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
-    
-    <!-- Preconnect for Performance -->
-    <link rel="preconnect" href="https://kit.fontawesome.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="style.css">
-    <script src="https://kit.fontawesome.com/c4254e24a8.js" crossorigin="anonymous"></script>
-    
-    <!-- Structured Data for SEO -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Dinuka Wickramasinghe",
-      "url": "https://dinukawickramasinghe.com",
-      "image": "https://dinukawickramasinghe.com/images/profile.jpg",
-      "jobTitle": "Computer Science Student",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "General Sir John Kotelawala Defence University"
-      },
-      "alumniOf": "Ananda College, Colombo",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Colombo",
-        "addressCountry": "Sri Lanka"
-      },
-      "email": "dinukaw2002@gmail.com",
-      "telephone": "+94767196896",
-      "sameAs": [
-        "https://www.linkedin.com/in/dinuka-wickramasinghe-70b111248/",
-        "https://github.com/Wicky2002"
-      ]
-    }
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dinuka Wickramasinghe — Software Engineer</title>
+  <meta name="description" content="Dinuka Wickramasinghe, software engineer and final-year Computer Science student at KDU. Took the Ballerina AsyncAPI tool to GA at Choreo Labs (formerly WSO2). Projects, research, writing and awards.">
+  <meta name="author" content="Dinuka Wickramasinghe">
+  <!-- TODO(Dinuka): the old site pointed to https://dinukawickramasinghe.com/. If that domain is live, swap it in for the URLs below and add a CNAME file. -->
+  <link rel="canonical" href="https://wicky2002.github.io/DinukaPortfolio/">
+  <meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1A1917" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dinuka Wickramasinghe">
+  <meta property="og:url" content="https://wicky2002.github.io/DinukaPortfolio/">
+  <meta property="og:title" content="Dinuka Wickramasinghe — Software Engineer">
+  <meta property="og:description" content="Software engineer and final-year Computer Science student at KDU. Experience, projects, research and awards.">
+  <meta property="og:image" content="https://wicky2002.github.io/DinukaPortfolio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dinuka Wickramasinghe — Software Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dinuka Wickramasinghe — Software Engineer">
+  <meta name="twitter:description" content="Software engineer and final-year Computer Science student at KDU. Experience, projects, research and awards.">
+  <meta name="twitter:image" content="https://wicky2002.github.io/DinukaPortfolio/assets/og-image.png">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fonts load without blocking first paint; system fallbacks show until they arrive. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap"></noscript>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="main.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Dinuka Wickramasinghe",
+    "jobTitle": "Software Engineer",
+    "url": "https://wicky2002.github.io/DinukaPortfolio/",
+    "email": "mailto:dinukaw2002@gmail.com",
+    "alumniOf": "General Sir John Kotelawala Defence University",
+    "sameAs": [
+      "https://github.com/Wicky2002",
+      "https://www.linkedin.com/in/dinuka-wickramasinghe-70b111248/",
+      "https://medium.com/@dinukaw2002"
+    ]
+  }
+  </script>
 </head>
 <body>
-<!-- Loading Screen -->
-<div id="loading-screen" class="loading-screen">
-    <div class="loader">
-        <div class="loader-circle"></div>
-        <div class="loader-text">Loading Portfolio...</div>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="site-name" href="#top">Dinuka Wickramasinghe</a>
+    <nav aria-label="Main">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
+      <ul class="nav-list" id="nav-list">
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#writing">Writing</a></li>
+        <li><a href="#awards">Awards</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero wrap" id="top" aria-labelledby="hero-name">
+    <div class="hero-text">
+      <h1 id="hero-name">Dinuka Wickramasinghe</h1>
+      <p class="hero-title"><span class="nowrap">Software Engineer ·</span> <span class="nowrap">Final-year Computer Science, KDU</span></p>
+      <p class="lede">Writing production code since 2024. Took the Ballerina AsyncAPI tool to General Availability as an intern at Choreo Labs (formerly WSO2). Leads hackathon teams that build on real data, with two championships and a national AI award in 2026, and researches assistive technology for blind and deaf learners.</p>
+      <ul class="actions">
+        <li><a class="btn btn-primary" href="assets/Dinuka-Wickramasinghe-CV.pdf" download>Download CV <span class="btn-meta">PDF</span></a></li>
+        <li><a class="btn" href="https://github.com/Wicky2002" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a class="btn" href="https://www.linkedin.com/in/dinuka-wickramasinghe-70b111248/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a class="btn" href="mailto:dinukaw2002@gmail.com">Email</a></li>
+      </ul>
     </div>
-</div>
+    <!-- Photo slot: headshot (required). See PHOTOS.md. -->
+    <figure class="hero-photo" data-slot="headshot" data-label="Photo: professional headshot">
+      <img src="assets/images/headshot.webp" srcset="assets/images/headshot-360.webp 360w, assets/images/headshot.webp 501w" sizes="(min-width: 40em) 11rem, 7.5rem" alt="Portrait of Dinuka Wickramasinghe" width="501" height="621" fetchpriority="high">
+    </figure>
+  </section>
 
-<!-- Particles Background -->
-<div id="particles-js" aria-hidden="true"></div>
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="section wrap" id="experience" aria-labelledby="experience-h">
+    <h2 id="experience-h">Experience</h2>
 
-<!-- Custom Cursor -->
-<div class="cursor-dot"></div>
-<div class="cursor-outline"></div>
-
-<!-- Spotlight Effect -->
-<div class="spotlight"></div>
-
-<!-- Navigation -->
-<nav class="navbar" role="navigation" aria-label="Main navigation">
-    <div class="nav-container">
-        <div class="logo" aria-label="Dinuka Wickramasinghe Logo">
-            <span class="logo-bracket" aria-hidden="true">&lt;</span>
-            <span class="logo-text">DW</span>
-            <span class="logo-bracket" aria-hidden="true">/&gt;</span>
-        </div>
-        <ul class="nav-menu" id="sidemenu" role="menubar">
-            <li role="none"><a href="#home" class="nav-link" role="menuitem">Home</a></li>
-            <li role="none"><a href="#about" class="nav-link" role="menuitem">About</a></li>
-            <li role="none"><a href="#skills" class="nav-link" role="menuitem">Skills</a></li>
-            <li role="none"><a href="#projects" class="nav-link" role="menuitem">Projects</a></li>
-            <li role="none"><a href="#research" class="nav-link" role="menuitem">Research</a></li>
-            <li role="none"><a href="#achievements" class="nav-link" role="menuitem">Achievements</a></li>
-            <li role="none"><a href="#work-experience" class="nav-link" role="menuitem">Work Experience</a></li>
-            <li role="none"><a href="#contact" class="nav-link" role="menuitem">Contact</a></li>
-            <i class="fas fa-times" onclick="closemenu()" aria-label="Close menu" role="button" tabindex="0"></i>
+    <article class="entry">
+      <p class="entry-meta">Jun 2026 – Nov 2026</p>
+      <div class="entry-body">
+        <h3>Software Engineering Intern, Integration Team</h3>
+        <p class="entry-org">Choreo Labs (formerly WSO2)</p>
+        <ul class="points">
+          <li>Took the Ballerina AsyncAPI tool (<a href="https://github.com/ballerina-platform/asyncapi-tools" target="_blank" rel="noopener">asyncapi-tools</a>, a Java codebase) to its General Availability release.</li>
+          <li>Released 9 webhook trigger packages, including GitHub, Shopify, Slack, Twilio and Asgardeo, as GA on the WSO2 Integrator store.</li>
+          <li>Added message broker support and improved WebSocket support for event-driven integrations.</li>
+          <li>Tested the generated integrations with n8n workflows.</li>
         </ul>
-        <button class="menu-toggle" onclick="openmenu()" aria-label="Open menu" aria-expanded="false">
-            <i class="fas fa-bars"></i>
-        </button>
+        <!-- Photo slot: choreo-labs (optional). Remove `hidden` once the file exists. See PHOTOS.md. -->
+        <figure class="photo" data-slot="choreo-labs" data-label="Photo: Choreo Labs (WSO2) internship" hidden>
+          <img src="assets/images/choreo-labs.webp" alt="Dinuka with the Choreo Labs Integration Team" width="1600" height="1067" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </article>
+
+    <article class="entry">
+      <p class="entry-meta">Apr 2024 – Present</p>
+      <div class="entry-body">
+        <h3>Senior Associate &amp; Software Engineer</h3>
+        <p class="entry-org"><a href="https://claptac.dev" target="_blank" rel="noopener">ClapTac</a> — software studio with 15+ client projects</p>
+        <ul class="points">
+          <li>Helped build the ND Pharmacy point-of-sale system, used in daily pharmacy operations, with real-time stock sync and expiry tracking: 60% faster checkout (Java, PostgreSQL).</li>
+          <li>Helped build the Candle.lk headless storefront: 40% lower bounce rate (Next.js, Supabase).</li>
+          <li>Contributor to <a href="https://github.com/CLAPTAC/ClapDoc" target="_blank" rel="noopener">ClapDoc</a>, an open-source, framework-agnostic block editor shipped as a Web Component.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry entry-minor">
+      <p class="entry-meta">Apr 2022 – Present</p>
+      <div class="entry-body">
+        <h3>Head Coach, Debating</h3>
+        <p class="entry-org">D. S. Senanayake College, Colombo</p>
+        <p>Led the team to No. 1 in the league and to national and international finals; coached national-pool debaters.</p>
+      </div>
+    </article>
+
+    <article class="entry entry-minor">
+      <p class="entry-meta">Jun 2022 – Jan 2023</p>
+      <div class="entry-body">
+        <h3>Intern, Network Services Center</h3>
+        <p class="entry-org">Sampath Bank PLC, Colombo</p>
+        <p>Handled cheque clearance and ATM transactions for branches across the country.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="section wrap" id="projects" aria-labelledby="projects-h">
+    <h2 id="projects-h">Projects</h2>
+
+    <article class="project project-featured">
+      <p class="project-kicker">Final-year project</p>
+      <h3>ViDocX</h3>
+      <p class="project-summary">Spatial-audio PDF access for blind students. An offline system that lets blind students explore textbook pages by sound in English, Sinhala and Tamil.</p>
+      <!-- Photo slot: vidocx (optional). Remove `hidden` once the file exists. See PHOTOS.md. -->
+      <figure class="photo" data-slot="vidocx" data-label="Photo: ViDocX classroom session or screenshot" hidden>
+        <img src="assets/images/vidocx.webp" alt="ViDocX in use by students at the Ceylon School for the Deaf and Blind" width="1600" height="1067" loading="lazy" decoding="async">
+      </figure>
+      <ul class="results">
+        <li><strong>79%</strong> of layout questions answered correctly, against 19% for a screen reader and 9% for an AI summary.</li>
+        <li>At the Ceylon School for the Deaf and Blind, students scored <strong>3 of 4</strong> against 1 with a screen reader, and finished <strong>33% faster</strong>.</li>
+        <li>One laptop serves a classroom of <strong>20 students</strong>, with a 0.16 s median reply.</li>
+      </ul>
+      <p class="project-tech"><span class="label">Tech</span> Python, FastAPI, PyTorch, Transformers, Neo4j, Docker</p>
+      <p class="project-links"><a href="https://github.com/Wicky2002/ViDocX" target="_blank" rel="noopener">GitHub</a></p>
+    </article>
+
+    <div class="project-list">
+      <article class="project">
+        <h3>DengueSentinel</h3>
+        <p class="project-meta">AI Challenge Sri Lanka 2026, Impact Excellence Award · Team lead</p>
+        <p class="project-summary">Forecast → causal effect → allocation platform behind four role-based portals, on real case data for all 25 districts, with CI on GitHub Actions.</p>
+        <!-- Photo slot: denguesentinel (optional). -->
+        <figure class="photo" data-slot="denguesentinel" data-label="Photo: DengueSentinel dashboard screenshot" hidden>
+          <img src="assets/images/denguesentinel.webp" alt="DengueSentinel dashboard showing district forecasts" width="1600" height="1000" loading="lazy" decoding="async">
+        </figure>
+        <ul class="results">
+          <li>The allocator averts a median <strong>4.2% more cases</strong> at the same budget.</li>
+          <li>Forecast interval coverage rose from <strong>0.585 to 0.751</strong>.</li>
+        </ul>
+        <p class="project-tech"><span class="label">Tech</span> Python, LightGBM, PuLP, Supabase, GitHub Actions</p>
+        <p class="project-links"><a href="https://github.com/Wicky2002/dengue-allocator" target="_blank" rel="noopener">GitHub</a></p>
+      </article>
+
+      <article class="project">
+        <h3>ATLAS — Agentic Disaster Response Coordinator</h3>
+        <p class="project-meta">ModelX 2.0 · Team lead</p>
+        <p class="project-summary">A ten-agent system with a human approval gate before anything reaches the public.</p>
+        <!-- Photo slot: atlas (optional). -->
+        <figure class="photo" data-slot="atlas" data-label="Photo: ATLAS screenshot" hidden>
+          <img src="assets/images/atlas.webp" alt="ATLAS coordinator interface" width="1600" height="1000" loading="lazy" decoding="async">
+        </figure>
+        <ul class="results">
+          <li>Field-report reader F1 <strong>0.948</strong>, against 0.648 for the keyword baseline.</li>
+          <li>Built the deny-by-default control boundary, which handled <strong>21 of 21</strong> red-team attempts.</li>
+        </ul>
+        <p class="project-tech"><span class="label">Tech</span> Python, FastAPI, React, PyTorch, Docker</p>
+        <p class="project-links"><a href="https://github.com/Wicky2002/modelx-claptac" target="_blank" rel="noopener">GitHub</a></p>
+      </article>
+
+      <article class="project">
+        <h3>SafePassage LK — Job Scam Checker</h3>
+        <p class="project-meta">TensorForge 2026, Champions · Team lead</p>
+        <p class="project-summary">Scam-risk checker for overseas-job and migration offers aimed at Sri Lankans. Reads posts, links, PDFs, screenshots and voice notes, explains red flags in English, Sinhala, Tamil and Singlish, and checks agency claims against government records for 3,068 agencies. Served through a REST API in Docker and an MCP server for AI agents, with SSRF-hardened URL fetching.</p>
+        <!-- Photo slot: safepassage (optional). -->
+        <figure class="photo" data-slot="safepassage" data-label="Photo: SafePassage LK screenshot" hidden>
+          <img src="assets/images/safepassage.webp" alt="SafePassage LK explaining red flags in a job offer" width="1600" height="1000" loading="lazy" decoding="async">
+        </figure>
+        <ul class="results">
+          <li>Held-out F1 <strong>0.81</strong> (ROC-AUC 0.94).</li>
+          <li>Drift monitoring flagged <strong>100%</strong> of shifted traffic, with no false alarms on normal traffic.</li>
+        </ul>
+        <p class="project-tech"><span class="label">Tech</span> Python, scikit-learn (TF-IDF + logistic regression), Tesseract OCR, faster-whisper, REST API, MCP server, Streamlit, Docker</p>
+        <p class="project-links"><a href="https://github.com/Lilvamp237/tensorforge-team-claptac" target="_blank" rel="noopener">GitHub</a></p>
+      </article>
+
+      <article class="project">
+        <h3>Veracity — Signal to Action</h3>
+        <p class="project-meta">Gen AI Hackathon 2026, Runner-up · Team lead</p>
+        <p class="project-summary">A six-stage LangGraph agent loop that researches a market live, deploys A/B-tested outreach through Discord and email, and learns from real engagement.</p>
+        <!-- TODO(Dinuka): the CVs give no measured results for Veracity. Add 1–2 real numbers if you have them. -->
+        <!-- Photo slot: veracity (optional). -->
+        <figure class="photo" data-slot="veracity" data-label="Photo: Veracity screenshot" hidden>
+          <img src="assets/images/veracity.webp" alt="Veracity agent pipeline dashboard" width="1600" height="1000" loading="lazy" decoding="async">
+        </figure>
+        <p class="project-tech"><span class="label">Tech</span> Python, LangGraph, FastAPI, Next.js</p>
+        <p class="project-links"><a href="https://github.com/Wicky2002/Team-AMAPs-Veracity-Final" target="_blank" rel="noopener">GitHub</a></p>
+      </article>
+
+      <article class="project">
+        <h3>ND Pharmacy point of sale</h3>
+        <p class="project-meta">ClapTac · Helped build</p>
+        <p class="project-summary">Point-of-sale system used in daily pharmacy operations, with real-time stock sync and expiry tracking.</p>
+        <ul class="results">
+          <li><strong>60% faster</strong> checkout.</li>
+        </ul>
+        <p class="project-tech"><span class="label">Tech</span> Java, PostgreSQL</p>
+      </article>
+
+      <article class="project">
+        <h3>Candle.lk storefront</h3>
+        <p class="project-meta">ClapTac · Helped build</p>
+        <p class="project-summary">Headless e-commerce storefront.</p>
+        <ul class="results">
+          <li><strong>40% lower</strong> bounce rate.</li>
+        </ul>
+        <p class="project-tech"><span class="label">Tech</span> Next.js, Supabase</p>
+      </article>
+
+      <article class="project">
+        <h3>ClapDoc</h3>
+        <p class="project-meta">ClapTac · Contributor</p>
+        <p class="project-summary">Open-source, framework-agnostic block editor shipped as a Web Component.</p>
+        <p class="project-links"><a href="https://github.com/CLAPTAC/ClapDoc" target="_blank" rel="noopener">GitHub</a></p>
+      </article>
+
+      <article class="project">
+        <h3>LedgerLens</h3>
+        <p class="project-meta">Google Cloud AI Builder Cup 2026, BFSI track</p>
+        <p class="project-summary">Lending copilot that reads the handwritten ledgers of informal businesses.</p>
+        <!-- TODO(Dinuka): add your role, tech stack, results and GitHub link for LedgerLens. -->
+      </article>
     </div>
-</nav>
 
-<!-- Hero Section -->
-<section id="home" class="hero hex-pattern">
-    <div class="hero-content">
-        <div class="hero-text slide-in-left">
-            <p class="hero-greeting glow-text">Hello, I'm</p>
-            <h1 class="hero-name">Dinuka <span class="gradient-text rainbow-text">Wickramasinghe</span></h1>
-            <div class="typing-container">
-                <span class="typing-text"></span>
-                <span class="cursor">|</span>
-            </div>
-            <p class="hero-description">
-                Motivated Computer Science undergraduate with strong experience in Python, machine learning, agentic AI workflows, 
-                and intelligent automation. Passionate about applied AI, accessibility-driven systems, and real-world problem solving.
-            </p>
-            <div class="hero-buttons">
-                <a href="#projects" class="btn btn-primary btn-morph btn-liquid pulsate-glow">View My Work</a>
-                <a href="Dinuka_Wickramasinghe_CV (2).pdf" download class="btn btn-secondary btn-morph">
-                    <i class="fas fa-download"></i> Download CV
-                </a>
-            </div>
-            <div class="hero-social">
-                <a href="https://www.linkedin.com/in/dinuka-wickramasinghe-70b111248/" target="_blank" title="LinkedIn" class="neon-underline">
-                    <i class="fab fa-linkedin"></i>
-                    <span>LinkedIn</span>
-                </a>
-                <a href="https://github.com/Wicky2002" target="_blank" title="GitHub" class="neon-underline">
-                    <i class="fab fa-github"></i>
-                    <span>GitHub</span>
-                </a>
-            </div>
-        </div>
-        <div class="hero-image slide-in-right">
-            <div class="image-frame breathe-animation">
-                <img src="images/profile.jpg" alt="Dinuka Wickramasinghe - Computer Science Student and AI Developer" loading="eager" width="400" height="400">
-                <div class="image-overlay scan-effect" aria-hidden="true"></div>
-            </div>
-        </div>
+    <h3 class="subhead" id="more-projects-h">More projects</h3>
+    <!-- These come from the previous version of the site and are not in the current CVs. -->
+    <ul class="compact-list" data-collapsible data-visible="4" aria-labelledby="more-projects-h">
+      <!-- TODO(Dinuka): confirm still accurate; add GitHub links -->
+      <li><span class="cl-title">ShadowByte — AI-assisted cyber intelligence platform.</span> Supports digital crime investigations, built in collaboration with the Criminal Investigation Department (CID) of Sri Lanka; uses machine learning to flag suspicious behavioural patterns in digital evidence. <span class="cl-tech">Python, machine learning, data analytics</span></li>
+      <!-- TODO(Dinuka): confirm still accurate; add GitHub link -->
+      <li><span class="cl-title">CareSync — healthcare team coordination.</span> Code With WIE 2025, Runner-up. Full-stack platform for medical staff to manage schedules, wellness routines and team collaboration, with role-based access control. <span class="cl-tech">Next.js, React, TypeScript, Supabase, PostgreSQL</span></li>
+      <!-- TODO(Dinuka): confirm still accurate; add GitHub link -->
+      <li><span class="cl-title">eGOV — modular national e-government platform.</span> Separate citizen, administration and analytics portals in a containerised monorepo. <span class="cl-tech">Next.js, Docker, Supabase, PostgreSQL</span></li>
+      <!-- TODO(Dinuka): confirm still accurate; add GitHub link -->
+      <li><span class="cl-title">Agentic guest experience optimisation — Cinnamon Hotels.</span> Guest engagement system using multi-stage AI reasoning, unsupervised customer grouping and behaviour prediction. <span class="cl-tech">Python, scikit-learn, agentic RAG, Streamlit</span></li>
+      <!-- TODO(Dinuka): confirm still accurate; add GitHub link -->
+      <li><span class="cl-title">Athena — dementia care management.</span> Caregiver web app for structured daily logging, behavioural analytics and sentiment-based insights. <span class="cl-tech">React, Python, data visualisation</span></li>
+      <!-- TODO(Dinuka): confirm still accurate and current status (listed as Dec 2025 – present, AI architect) -->
+      <li><span class="cl-title">Real-time agentic gameplay coaching.</span> Multi-layer agent system that turns game-state telemetry into context-aware tactical advice with low-latency inference. Role: AI architect.</li>
+      <!-- TODO(Dinuka): confirm still accurate and current status (listed as May 2025 – present, lead researcher). Related to the TIGR review under Research. -->
+      <li><span class="cl-title">Topology-informed 3D fossil reconstruction.</span> Generative framework combining graph neural networks and GANs to reconstruct fragmentary fossils, evaluated with SSIM and Chamfer Distance. Role: lead researcher.</li>
+      <!-- TODO(Dinuka): confirm still accurate; add GitHub link -->
+      <li><span class="cl-title">Ontology-based bookstore management.</span> Multi-agent bookstore simulation built on OWL/RDF ontologies, modelling customers, inventory and operations. <span class="cl-tech">Python, Owlready2, Mesa, Streamlit</span></li>
+      <!-- TODO(Dinuka): confirm still accurate; add GitHub link -->
+      <li><span class="cl-title">Image denoising autoencoder.</span> Convolutional autoencoder that removes noise from greyscale images, evaluated on MNIST, with a desktop GUI. <span class="cl-tech">TensorFlow, Keras, OpenCV, Tkinter</span></li>
+      <!-- TODO(Dinuka): confirm still accurate; mentioned only briefly on the old site -->
+      <li><span class="cl-title">AI dermatological diagnosis.</span> CNN-based skin condition classification system.</li>
+      <!-- TODO(Dinuka): confirm still accurate; mentioned only briefly on the old site -->
+      <li><span class="cl-title">Apex Justice Storm Pack.</span> IoT-enabled smart backpack with safety features.</li>
+    </ul>
+  </section>
+
+  <!-- ============ RESEARCH ============ -->
+  <section class="section wrap" id="research" aria-labelledby="research-h">
+    <h2 id="research-h">Research &amp; publications</h2>
+
+    <ol class="pubs">
+      <li class="pub">
+        <p class="pub-status status-accepted">Accepted, in press</p>
+        <p class="pub-title">A Systematic Review of Document AI and Multimodal Interfaces for Digital Accessibility in STEM Education for Visually Impaired Learners</p>
+        <p class="pub-venue"><em>Discover Education</em>, Springer Nature, 2026.</p>
+        <!-- TODO(Dinuka): add the author list (your name in <strong>) and DOI once assigned. -->
+      </li>
+      <li class="pub">
+        <!-- TODO(Dinuka): the CVs give a DOI but no status label; "Published" assumed from the IEEE Xplore DOI — confirm. Add author list. -->
+        <p class="pub-status status-published">Published</p>
+        <p class="pub-title">Bridging Sensory Frontiers: A Spatio-Semantic Framework for Context-Aware Assistive Technology for the Deaf and Blind</p>
+        <p class="pub-venue">ICCUBEA 2026, IEEE Xplore. <a href="https://doi.org/10.1109/ICCUBEA69821.2026.11702054" target="_blank" rel="noopener">doi:10.1109/ICCUBEA69821.2026.11702054</a></p>
+      </li>
+      <li class="pub">
+        <!-- TODO(Dinuka): "Published" assumed from the CRC Press DOI — confirm. Add author list. -->
+        <p class="pub-status status-published">Published</p>
+        <p class="pub-title">AI-Driven Inclusive Digital Infrastructure: A Unified Cognitive Load Framework for Accessible Smart Education in Sustainable Cities</p>
+        <p class="pub-venue">Book chapter, CRC Press (Taylor &amp; Francis); presented at ICDS 2025 (International Conference on Digital Solutions), India. <a href="https://doi.org/10.1201/9781003743774" target="_blank" rel="noopener">doi:10.1201/9781003743774</a></p>
+      </li>
+      <li class="pub">
+        <!-- TODO(Dinuka): the CVs give no status for this paper. Add one (e.g. Presented / Published) if you want it shown. -->
+        <p class="pub-title">Intelligent Environmental Perception: Mitigating Cognitive Overload in Assistive Technologies via Knowledge Graphs</p>
+        <p class="pub-authors">S.I.L. Ratnayake, <strong>D.N. Wickramasinghe</strong>, B.V.K.I. Vidanage, D.V.D.S. Abeysinghe</p>
+        <p class="pub-venue">Young Scientists’ Conference on Multidisciplinary Research (YSCMR) 2026.</p>
+      </li>
+      <li class="pub">
+        <!-- TODO(Dinuka): confirm current status and venue. Do not mark as accepted or published until it is. -->
+        <p class="pub-status status-progress">In preparation</p>
+        <p class="pub-title">TIGR: Topology-Informed Generative Reconstruction — a PRISMA-ScR scoping review on AI in fossil reconstruction</p>
+      </li>
+    </ol>
+
+    <h3 class="subhead">18th International Research Conference (IRC), KDU</h3>
+    <!-- Full titles taken from the previous version of the site. TODO(Dinuka): confirm titles, year (2025), and add author lists. -->
+    <ol class="pubs pubs-compact">
+      <li class="pub">
+        <p class="pub-title">Unified Framework for SLA-Aware and Carbon-Conscious Green Cloud Computing</p>
+        <p class="pub-venue">18th IRC, KDU, 2025.</p>
+      </li>
+      <li class="pub">
+        <p class="pub-title">Designing Sleepzy: Mobile Interface for Lucid Dream Induction</p>
+        <p class="pub-venue">18th IRC, KDU, 2025.</p>
+      </li>
+      <li class="pub">
+        <p class="pub-title">Enhancing Sustainability Awareness Through Mobile Applications</p>
+        <p class="pub-venue">18th IRC, KDU, 2025.</p>
+      </li>
+    </ol>
+
+    <!-- Photo slot: research (optional). -->
+    <figure class="photo" data-slot="research" data-label="Photo: presenting research (ICCUBEA / ICDS)" hidden>
+      <img src="assets/images/research.webp" alt="Dinuka presenting research at a conference" width="1600" height="1067" loading="lazy" decoding="async">
+    </figure>
+  </section>
+
+  <!-- ============ WRITING ============ -->
+  <section class="section wrap" id="writing" aria-labelledby="writing-h">
+    <h2 id="writing-h">Writing</h2>
+    <ul class="writing-list">
+      <li>
+        <a href="https://medium.com/@dinukaw2002/describe-a-webhook-once-verify-it-everywhere-09e44f5d15ec" target="_blank" rel="noopener">Describe a Webhook Once, Verify It Everywhere</a>
+        <span class="writing-meta">Medium</span>
+      </li>
+      <li>
+        <a href="https://medium.com/@dinukaw2002/generating-clients-for-websocket-apis-you-didnt-write-7c2418011e70" target="_blank" rel="noopener">Generating Clients for WebSocket APIs You Didn’t Write</a>
+        <span class="writing-meta">Medium</span>
+      </li>
+      <!-- TODO(Dinuka): add URL when published, then remove `hidden`. -->
+      <li hidden>
+        <a href="#">Event-Driven Integrations Without the Plumbing</a>
+        <span class="writing-meta">Medium</span>
+      </li>
+      <!-- TODO(Dinuka): add URL and title of your claptac.dev post, then remove `hidden`. -->
+      <li hidden>
+        <a href="#">Post title</a>
+        <span class="writing-meta">claptac.dev</span>
+      </li>
+    </ul>
+    <p class="more-link"><a href="https://medium.com/@dinukaw2002" target="_blank" rel="noopener">All posts on Medium</a></p>
+  </section>
+
+  <!-- ============ AWARDS ============ -->
+  <section class="section wrap" id="awards" aria-labelledby="awards-h">
+    <h2 id="awards-h">Awards &amp; competitions</h2>
+
+    <div class="award-group">
+      <h3>Wins</h3>
+      <ul class="awards">
+        <li><span class="aw-name">Champions — CodeSplash Agentic AI Hackathon 2026</span> <span class="aw-org">University of Kelaniya</span></li>
+        <li><span class="aw-name">Champions — TensorForge 2026</span> <span class="aw-org">IEEE Computer Society, KDU · SafePassage LK</span></li>
+        <li><span class="aw-name">Winner — Tourism Startup Competition 2026</span> <span class="aw-org">Tourism Board of Sri Lanka</span></li>
+        <li><span class="aw-name">Impact Excellence Award — AI Challenge Sri Lanka 2026</span> <span class="aw-org">IEEE YP Sri Lanka &amp; AIDSL · DengueSentinel</span></li>
+        <!-- TODO(Dinuka): confirm still accurate; add organiser -->
+        <li><span class="aw-name">Best Use of Technology — Data Odyssey 2025</span></li>
+      </ul>
     </div>
-    <div class="scroll-indicator">
-        <a href="#about" class="bounce-arrow">
-            <i class="fas fa-chevron-down"></i>
-        </a>
+
+    <div class="award-group">
+      <h3>Runner-up</h3>
+      <ul class="awards">
+        <li><span class="aw-name">Runner-up — Gen AI Hackathon 2026</span> <span class="aw-org">Veracity Group · Veracity</span></li>
+        <li><span class="aw-name">Runner-up — Code With WIE 2026</span> <span class="aw-org">IEEE WIE Sri Lanka</span></li>
+        <li><span class="aw-name">Runner-up — Code With WIE 2025</span> <span class="aw-org">IEEE WIE Sri Lanka · CareSync</span></li>
+        <li><span class="aw-name">Runner-up — Innov8x University Edition 2025</span> <span class="aw-org">Zebra Technologies</span></li>
+      </ul>
     </div>
-</section>
-<!-- About Section -->
-<section id="about" class="about-section">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
-            <div class="title-underline"></div>
-        </div>
-        <div class="about-content">
-            <div class="about-image">
-                <div class="about-image-wrapper">
-                    <img src="images/about-me.jpg" alt="Dinuka Wickramasinghe working on projects" loading="lazy" width="400" height="500">
-                    <div class="stats-overlay" aria-label="Academic achievements">
-                        <div class="stat-item">
-                            <h3>7+</h3>
-                            <p>Major Projects</p>
-                        </div>
-                        <div class="stat-item">
-                            <h3>4</h3>
-                            <p>Research Papers</p>
-                        </div>
-                        <div class="stat-item">
-                            <h3>3.650</h3>
-                            <p>GPA (Dean's List)</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="about-text">
-                <h3>Computer Science Student & AI Researcher</h3>
-                <p class="lead-text">
-                    I'm a dedicated Computer Science undergraduate at General Sir John Kotelawala Defence University with a 
-                    strong focus on machine learning, agentic AI workflows, and accessibility-driven systems.
-                </p>
-                <p>
-                    My work spans from production-oriented ML systems and intelligent automation to research in adaptive AI frameworks 
-                    and cognitive load modeling. I'm passionate about creating AI solutions that address real-world challenges, particularly 
-                    in accessibility, healthcare, and intelligent systems. <strong style="color: var(--primary-color);">🎓 Dean's List Awardee (GPA 3.650/4.00)</strong>
-                </p>
-                <div class="education-timeline">
-                    <h4><i class="fas fa-graduation-cap"></i> Education</h4>
-                    <div class="timeline-item">
-                        <span class="timeline-date">2023 - Present</span>
-                        <div class="timeline-content">
-                            <h5>BSc (Hons) in Computer Science</h5>
-                            <p>General Sir John Kotelawala Defence University (KDU)</p>
-                            <p class="timeline-detail">Current GPA: 3.650/4.00 | Dean's List Awardee | Expected: 2026</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <span class="timeline-date">2007 - 2022</span>
-                        <div class="timeline-content">
-                            <h5>Primary & Secondary Education</h5>
-                            <p>Ananda College, Colombo</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="personal-info">
-                    <div class="info-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>Colombo, Sri Lanka</span>
-                    </div>
-                    <div class="info-item">
-                        <i class="fas fa-phone"></i>
-                        <span>+94 76 719 6896</span>
-                    </div>
-                    <div class="info-item">
-                        <i class="fas fa-envelope"></i>
-                        <span>dinukaw2002@gmail.com</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+
+    <div class="award-group">
+      <h3>Finalist &amp; placements</h3>
+      <ul class="awards">
+        <li><span class="aw-name">Top 5 — SLIIT Codefest DevQuest 2026</span> <span class="aw-org">SLIIT</span></li>
+        <li><span class="aw-name">Finalist (Top 8) — Rootcode Tech Triathlon 2026</span> <span class="aw-org">Rootcode</span></li>
+        <li><span class="aw-name">Finalist — Rootcode Tech Triathlon 2025</span> <span class="aw-org">Rootcode</span></li>
+        <!-- TODO(Dinuka): add year for CodeRally 6.0 -->
+        <li><span class="aw-name">Finalist — CodeRally 6.0, Advanced Tier</span> <span class="aw-org">IIT</span></li>
+        <!-- TODO(Dinuka): add year for Cypher 3.0 -->
+        <li><span class="aw-name">Finalist — Cypher 3.0</span> <span class="aw-org">KDU · 15 universities</span></li>
+        <!-- TODO(Dinuka): confirm still accurate; add year -->
+        <li><span class="aw-name">Finalist — Mini Hackathon</span> <span class="aw-org">University of Colombo Statistics Circle</span></li>
+      </ul>
     </div>
-</section>
 
-<!-- Skills Section -->
-<section id="skills" class="skills-section">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Technical <span class="gradient-text">Skills</span></h2>
-            <div class="title-underline"></div>
-        </div>
-        <div class="skills-grid">
-            <div class="skill-category">
-                <div class="category-icon">
-                    <i class="fas fa-code"></i>
-                </div>
-                <h3>Programming Languages</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Java</span>
-                    <span class="skill-tag">Python</span>
-                    <span class="skill-tag">C</span>
-                    <span class="skill-tag">C++</span>
-                    <span class="skill-tag">JavaScript</span>
-                    <span class="skill-tag">HTML/CSS</span>
-                    <span class="skill-tag">PHP</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <div class="category-icon">
-                    <i class="fas fa-brain"></i>
-                </div>
-                <h3>AI & Machine Learning</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">TensorFlow</span>
-                    <span class="skill-tag">Keras</span>
-                    <span class="skill-tag">CNNs</span>
-                    <span class="skill-tag">Computer Vision</span>
-                    <span class="skill-tag">NLP</span>
-                    <span class="skill-tag">Deep Learning</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <div class="category-icon">
-                    <i class="fas fa-database"></i>
-                </div>
-                <h3>Database & Tools</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">MySQL</span>
-                    <span class="skill-tag">MongoDB</span>
-                    <span class="skill-tag">Git</span>
-                    <span class="skill-tag">Docker</span>
-                    <span class="skill-tag">VS Code</span>
-                    <span class="skill-tag">PyCharm</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <div class="category-icon">
-                    <i class="fas fa-shield-alt"></i>
-                </div>
-                <h3>Cybersecurity</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">OSINT</span>
-                    <span class="skill-tag">Network Security</span>
-                    <span class="skill-tag">Penetration Testing</span>
-                    <span class="skill-tag">Digital Forensics</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <div class="category-icon">
-                    <i class="fas fa-globe"></i>
-                </div>
-                <h3>Web Development</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">React</span>
-                    <span class="skill-tag">Node.js</span>
-                    <span class="skill-tag">Express.js</span>
-                    <span class="skill-tag">REST APIs</span>
-                    <span class="skill-tag">Responsive Design</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <div class="category-icon">
-                    <i class="fas fa-microchip"></i>
-                </div>
-                <h3>Hardware & Embedded</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Arduino</span>
-                    <span class="skill-tag">Raspberry Pi</span>
-                    <span class="skill-tag">IoT</span>
-                    <span class="skill-tag">Sensor Integration</span>
-                </div>
-            </div>
-        </div>
+    <div class="award-group">
+      <h3>Participation</h3>
+      <ul class="awards">
+        <!-- TODO(Dinuka): result -->
+        <li><span class="aw-name">Google Cloud AI Builder Cup 2026 — BFSI track</span> <span class="aw-org">Hack2skill · LedgerLens</span></li>
+        <!-- TODO(Dinuka): add year (2026?) -->
+        <li><span class="aw-name">Competed — CodeRally 7.0, Advanced Tier</span> <span class="aw-org">IIT</span></li>
+        <!-- TODO(Dinuka): add organiser, year and result (if any) for ModelX 2.0 -->
+        <li><span class="aw-name">ModelX 2.0</span> <span class="aw-org">ATLAS · Team lead</span></li>
+        <!-- TODO(Dinuka): confirm still accurate -->
+        <li><span class="aw-name">IEEEXtreme 2025 — global participant</span> <span class="aw-org">IEEE</span></li>
+        <!-- TODO(Dinuka): confirm still accurate -->
+        <li><span class="aw-name">IEEEXtreme 2024 — global participant</span> <span class="aw-org">IEEE</span></li>
+      </ul>
     </div>
-</section>
 
-<!-- Experience Section -->
-<section id="experience" class="experience-section">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Experience & <span class="gradient-text">Activities</span></h2>
-            <div class="title-underline"></div>
-        </div>
-        <div class="experience-timeline">
-            <div class="timeline-block">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card">
-                    <span class="experience-date">2023 - Present</span>
-                    <h3>Undergraduate Student</h3>
-                    <h4>General Sir John Kotelawala Defence University</h4>
-                    <p>
-                        Pursuing BSc (Hons) in Computer Science with a strong academic record (GPA: 3.83/4.00). 
-                        Actively engaged in multiple research projects focusing on AI, machine learning, and cybersecurity applications.
-                    </p>
-                    <ul class="experience-highlights">
-                        <li>Developed AI-powered dermatological diagnosis system using CNNs</li>
-                        <li>Created OSINT tool suite in collaboration with CID</li>
-                        <li>Designed IoT-enabled smart backpack with safety features</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="timeline-block">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card">
-                    <span class="experience-date">2024</span>
-                    <h3>Project Collaborator</h3>
-                    <h4>Criminal Investigation Department (CID)</h4>
-                    <p>
-                        Collaborated with Sri Lanka's CID to develop ShadowByte, a comprehensive OSINT (Open Source Intelligence) 
-                        tool integrating multiple intelligence-gathering capabilities for law enforcement operations.
-                    </p>
-                </div>
-            </div>
-            <div class="timeline-block">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card">
-                    <span class="experience-date">Ongoing</span>
-                    <h3>Research & Development</h3>
-                    <h4>Personal Projects</h4>
-                    <p>
-                        Continuously working on innovative projects spanning AI, hardware integration, and cybersecurity. 
-                        Focus on creating practical solutions that address real-world challenges in healthcare, security, and user safety.
-                    </p>
-                </div>
-            </div>
-        </div>
+    <!-- Optional award photos. Each one is hidden until its file exists — remove `hidden` after adding it. See PHOTOS.md. -->
+    <div class="gallery">
+      <figure class="photo" data-slot="award-tensorforge" data-label="Photo: TensorForge 2026 win" hidden>
+        <img src="assets/images/award-tensorforge.webp" alt="Team ClapTac receiving the TensorForge 2026 championship" width="1600" height="1067" loading="lazy" decoding="async">
+        <figcaption>TensorForge 2026, Champions</figcaption>
+      </figure>
+      <figure class="photo" data-slot="award-ai-challenge" data-label="Photo: AI Challenge Sri Lanka 2026 award" hidden>
+        <img src="assets/images/award-ai-challenge.webp" alt="DengueSentinel team receiving the Impact Excellence Award at AI Challenge Sri Lanka 2026" width="1600" height="1067" loading="lazy" decoding="async">
+        <figcaption>AI Challenge Sri Lanka 2026, Impact Excellence Award</figcaption>
+      </figure>
+      <figure class="photo" data-slot="award-codesplash" data-label="Photo: CodeSplash 2026 win" hidden>
+        <img src="assets/images/award-codesplash.webp" alt="Team receiving the CodeSplash Agentic AI Hackathon 2026 championship" width="1600" height="1067" loading="lazy" decoding="async">
+        <figcaption>CodeSplash Agentic AI Hackathon 2026, Champions</figcaption>
+      </figure>
+      <figure class="photo" data-slot="award-genai" data-label="Photo: Gen AI Hackathon 2026" hidden>
+        <img src="assets/images/award-genai.webp" alt="Veracity team at the Gen AI Hackathon 2026" width="1600" height="1067" loading="lazy" decoding="async">
+        <figcaption>Gen AI Hackathon 2026, Runner-up</figcaption>
+      </figure>
     </div>
-</section>
+  </section>
 
-<!-- Projects Section -->
-<section id="projects" class="projects-section">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Selected <span class="gradient-text">Projects</span></h2>
-            <div class="title-underline"></div>
-            <p class="section-description">Real-world applications spanning AI, accessibility, healthcare, and intelligent systems</p>
-        </div>
-        <div class="projects-grid">
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/shadowbyte.jpg" alt="ShadowByte - AI-Assisted Cyber Intelligence Platform" loading="lazy" width="400" height="300">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="#" class="project-link" aria-label="View ShadowByte live demo"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="#" class="project-link" aria-label="View ShadowByte on GitHub"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <div class="project-category">AI & Cyber Intelligence</div>
-                    <h3>ShadowByte - AI-Assisted Cyber Intelligence Platform</h3>
-                    <p>
-                        Developed an AI-assisted cyber intelligence system to support digital crime investigations in collaboration 
-                        with the Criminal Investigation Department (CID) of Sri Lanka. Applies machine learning and analytical reasoning 
-                        to identify suspicious behavioral patterns from digital evidence.
-                    </p>
-                    <div class="project-tech">
-                        <span>Python</span>
-                        <span>Machine Learning</span>
-                        <span>Cyber Intelligence</span>
-                        <span>Data Analytics</span>
-                    </div>
-                </div>
-            </div>
+  <!-- ============ EDUCATION ============ -->
+  <section class="section wrap" id="education" aria-labelledby="education-h">
+    <h2 id="education-h">Education</h2>
 
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/portfolio-web.jpg" alt="CareSync">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <div class="project-category">Healthcare Tech</div>
-                    <h3>CareSync - Healthcare Team Coordination Platform</h3>
-                    <p>
-                        🏆 1st Runner-Up at Code with WIE 2025. Full-stack healthcare coordination platform for medical professionals 
-                        to manage work schedules, wellness routines, and team collaboration. Features secure authentication and role-based access control.
-                    </p>
-                    <div class="project-tech">
-                        <span>Next.js</span>
-                        <span>React</span>
-                        <span>TypeScript</span>
-                        <span>Supabase</span>
-                        <span>PostgreSQL</span>
-                    </div>
-                </div>
-            </div>
+    <article class="entry">
+      <p class="entry-meta">2023 – Expected 2027</p>
+      <div class="entry-body">
+        <h3>BSc (Hons) Computer Science</h3>
+        <p class="entry-org">General Sir John Kotelawala Defence University (KDU), Sri Lanka</p>
+        <p>CGPA 3.70 / 4.00 · Dean’s List, Faculty of Computing</p>
+      </div>
+    </article>
 
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/ai-dermatology.jpg" alt="Athena">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <div class="project-category">Healthcare AI</div>
-                    <h3>Athena - AI-Powered Dementia Care Management</h3>
-                    <p>
-                        Caregiver-centric web application for dementia patient monitoring through structured daily logging, 
-                        behavioral analytics, and sentiment-based insights. Provides interactive dashboards and AI-assisted guidance.
-                    </p>
-                    <div class="project-tech">
-                        <span>React</span>
-                        <span>Python</span>
-                        <span>AI Simulation</span>
-                        <span>Data Visualization</span>
-                    </div>
-                </div>
-            </div>
+    <article class="entry">
+      <p class="entry-meta">Completed 2022</p>
+      <div class="entry-body">
+        <h3>G.C.E. Advanced Level, Physical Science stream</h3>
+        <p class="entry-org">Ananda College, Colombo 10</p>
+        <p>English Debating Society: debater (2016–2020) and Secretary (2019–2020).</p>
+      </div>
+    </article>
 
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/ml-projects.jpg" alt="Bookstore Ontology">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <div class="project-category">Multi-Agent Systems</div>
-                    <h3>Ontology-Based Bookstore Management System</h3>
-                    <p>
-                        Semantic bookstore simulation integrating OWL/RDF ontologies with multi-agent system architecture. 
-                        Autonomous agents model customer behavior, inventory management, and operational decision-making.
-                    </p>
-                    <div class="project-tech">
-                        <span>Python</span>
-                        <span>OWL/RDF</span>
-                        <span>Owlready2</span>
-                        <span>Mesa</span>
-                        <span>Streamlit</span>
-                    </div>
-                </div>
-            </div>
+    <h3 class="subhead">Technical skills</h3>
+    <dl class="skills">
+      <div><dt>Languages</dt><dd>Java, Python, TypeScript, JavaScript, SQL, C++, Go, Bash, Ballerina</dd></div>
+      <div><dt>Backend &amp; APIs</dt><dd>REST, OpenAPI, AsyncAPI, WebSockets, webhooks, message brokers, event-driven integration, FastAPI, Node.js, Django REST</dd></div>
+      <div><dt>Frontend</dt><dd>Next.js, React, Tailwind CSS</dd></div>
+      <div><dt>Data</dt><dd>PostgreSQL, MySQL, Supabase, Neo4j, data pipelines, forecasting, model evaluation</dd></div>
+      <div><dt>ML &amp; agents</dt><dd>PyTorch, Transformers, scikit-learn, LightGBM, LangGraph multi-agent systems, tool calling, RAG, n8n, LLM evaluation, drift monitoring</dd></div>
+      <div><dt>Delivery &amp; operations</dt><dd>Docker, Linux, Git, CI/CD with GitHub Actions, code review, log analysis and debugging, release to GA</dd></div>
+      <div><dt>Quality &amp; security</dt><dd>Unit, integration and end-to-end testing; deny-by-default authorisation; least privilege; secrets management; human-in-the-loop approval; red-team testing</dd></div>
+    </dl>
+  </section>
 
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/ai-dermatology.jpg" alt="Autoencoder">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <div class="project-category">Deep Learning</div>
-                    <h3>Image Denoising Autoencoder</h3>
-                    <p>
-                        Convolutional autoencoder to remove noise from grayscale images while preserving structural details. 
-                        Evaluated on MNIST dataset with interactive GUI for real-time denoising and batch processing.
-                    </p>
-                    <div class="project-tech">
-                        <span>TensorFlow</span>
-                        <span>Keras</span>
-                        <span>Deep Learning</span>
-                        <span>OpenCV</span>
-                        <span>Tkinter</span>
-                    </div>
-                </div>
-            </div>
+  <!-- ============ LEADERSHIP ============ -->
+  <section class="section wrap" id="leadership" aria-labelledby="leadership-h">
+    <h2 id="leadership-h">Leadership &amp; debating</h2>
 
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/ml-projects.jpg" alt="Cinnamon Hotels">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <div class="project-category">Agentic AI</div>
-                    <h3>Agentic Guest Experience Optimization - Cinnamon Hotels</h3>
-                    <p>
-                        Intelligent guest engagement system using multi-stage AI reasoning. Implements customer grouping through 
-                        unsupervised learning and predictive behavior modeling for adaptive, context-aware interactions.
-                    </p>
-                    <div class="project-tech">
-                        <span>Python</span>
-                        <span>Scikit-learn</span>
-                        <span>Agentic RAG</span>
-                        <span>Streamlit</span>
-                    </div>
-                </div>
-            </div>
+    <ul class="roles">
+      <li>
+        <p class="role-title">Chairperson, IEEE Computer Society Student Branch Chapter, KDU</p>
+        <p class="role-meta">2025 – 2026</p>
+      </li>
+      <!-- TODO(Dinuka): confirm still accurate (from the old site, not in the CVs) -->
+      <li>
+        <p class="role-title">Program &amp; Finance Team Member, IEEE Student Branch, KDU</p>
+        <p class="role-meta">2023 – 2025</p>
+      </li>
+      <!-- TODO(Dinuka): confirm still accurate (from the old site, not in the CVs) -->
+      <li>
+        <p class="role-title">Program Team Member, British Computer Society Student Chapter, KDU</p>
+        <p class="role-meta">2023</p>
+      </li>
+      <li>
+        <p class="role-title">Head Coach, Debating — D. S. Senanayake College, Colombo</p>
+        <p class="role-meta">Apr 2022 – Present · Team No. 1 in the league; national and international finals; coached national-pool debaters</p>
+      </li>
+      <!-- TODO(Dinuka): confirm still accurate (from the old site, not in the CVs) -->
+      <li>
+        <p class="role-title">Head Coach, Debating — Mahamaya Girls’ College, Kandy</p>
+        <p class="role-meta">Nov 2020 – Mar 2022 · Remote coaching</p>
+      </li>
+      <li>
+        <p class="role-title">Debater and Secretary, English Debating Society — Ananda College</p>
+        <p class="role-meta">Debater 2016 – 2020 · Secretary 2019 – 2020</p>
+      </li>
+    </ul>
 
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/portfolio-web.jpg" alt="eGOV">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <div class="project-category">Digital Governance</div>
-                    <h3>eGOV - Modular National e-Government Platform</h3>
-                    <p>
-                        Scalable digital governance ecosystem with independent citizen, administration, and analytics portals. 
-                        Engineered with containerized development workflows for efficient deployment and data-driven insights.
-                    </p>
-                    <div class="project-tech">
-                        <span>Next.js</span>
-                        <span>Docker</span>
-                        <span>Supabase</span>
-                        <span>PostgreSQL</span>
-                        <span>Monorepo</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="gallery">
+      <figure class="photo" data-slot="ieee-cs" data-label="Photo: IEEE CS KDU volunteering" hidden>
+        <img src="assets/images/ieee-cs.webp" alt="IEEE Computer Society Student Branch Chapter event at KDU" width="1600" height="1067" loading="lazy" decoding="async">
+        <figcaption>IEEE Computer Society, KDU</figcaption>
+      </figure>
+      <figure class="photo" data-slot="debating" data-label="Photo: debating" hidden>
+        <img src="assets/images/debating.webp" alt="D. S. Senanayake College debating team" width="1600" height="1067" loading="lazy" decoding="async">
+        <figcaption>Debating</figcaption>
+      </figure>
     </div>
-</section>
+  </section>
 
-<!-- Research & Publications Section -->
-<section id="research" class="experience-section">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Research & <span class="gradient-text">Publications</span></h2>
-            <div class="title-underline"></div>
-        </div>
-        <div class="experience-timeline">
-            <div class="timeline-block">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card">
-                    <span class="experience-date">ICDS 2025</span>
-                    <h3>AI-Driven Inclusive Digital Infrastructure</h3>
-                    <h4>International Conference on Digital Solutions, West Bengal, India</h4>
-                    <p>
-                        Proposed an adaptive AI architecture that dynamically adjusts digital content complexity based on user sensory 
-                        and cognitive constraints. The framework employs transformer-based intelligence and edge-aware processing to 
-                        reduce cognitive overload for DHH and BVI users.
-                    </p>
-                    <ul class="experience-highlights">
-                        <li>Adaptive AI, Cognitive Load Modeling, Multimodal Systems, Edge Intelligence</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="timeline-block">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card">
-                    <span class="experience-date">IRC 2025</span>
-                    <h3>Unified Framework for SLA-Aware and Carbon-Conscious Green Cloud Computing</h3>
-                    <h4>18th International Research Conference, KDU</h4>
-                    <p>
-                        Introduced a decision-oriented cloud optimization framework that jointly balances service reliability, 
-                        energy efficiency, and carbon impact using multi-criteria optimization techniques.
-                    </p>
-                    <ul class="experience-highlights">
-                        <li>Sustainable Cloud Systems, Green Computing, SLA Optimization</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="timeline-block">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card">
-                    <span class="experience-date">IRC 2025</span>
-                    <h3>Designing Sleepzy: Mobile Interface for Lucid Dream Induction</h3>
-                    <h4>18th International Research Conference, KDU</h4>
-                    <p>
-                        Designed a non-intrusive mobile-centered framework that integrates smart pillow sensing with adaptive 
-                        user interfaces to support REM-phase awareness and personalized sensory cue delivery.
-                    </p>
-                    <ul class="experience-highlights">
-                        <li>Sleep Technologies, Adaptive Interfaces, REM Analysis, HealthTech</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="timeline-block">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card">
-                    <span class="experience-date">IRC 2025</span>
-                    <h3>Enhancing Sustainability Awareness Through Mobile Applications</h3>
-                    <h4>18th International Research Conference, KDU</h4>
-                    <p>
-                        Conducted qualitative and technical evaluation of sustainability-oriented applications to identify design 
-                        and engagement limitations affecting long-term behavioral change.
-                    </p>
-                    <ul class="experience-highlights">
-                        <li>Sustainability Informatics, UX Evaluation, SDG Technologies</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+  <!-- ============ CONTACT ============ -->
+  <section class="section wrap" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Contact</h2>
+    <p>Email is the fastest way to get in touch.</p>
+    <ul class="contact-list">
+      <li><span class="label">Email</span> <a href="mailto:dinukaw2002@gmail.com">dinukaw2002@gmail.com</a></li>
+      <li><span class="label">LinkedIn</span> <a href="https://www.linkedin.com/in/dinuka-wickramasinghe-70b111248/" target="_blank" rel="noopener">dinuka-wickramasinghe</a></li>
+      <li><span class="label">GitHub</span> <a href="https://github.com/Wicky2002" target="_blank" rel="noopener">Wicky2002</a></li>
+    </ul>
+  </section>
+</main>
 
-<!-- Ongoing Research Section -->
-<section id="ongoing-research" class="skills-section">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Ongoing <span class="gradient-text">Research</span></h2>
-            <div class="title-underline"></div>
-        </div>
-        <div class="skills-grid">
-            <div class="skill-category">
-                <div class="category-icon">
-                    <i class="fas fa-brain"></i>
-                </div>
-                <h3>Topology-Informed 3D Fossil Reconstruction</h3>
-                <p style="color: var(--text-secondary); margin-bottom: 15px; line-height: 1.7;">
-                    <strong style="color: var(--primary-color);">May 2025 - Present | Lead Researcher</strong><br>
-                    Developing a novel generative framework combining Graph Neural Networks (GNN) and GANs to reconstruct 
-                    fragmentary fossils. Proposed "Dual-Metric Evaluation" protocol using SSIM and Chamfer Distance to ensure 
-                    biological plausibility.
-                </p>
-            </div>
-            <div class="skill-category">
-                <div class="category-icon">
-                    <i class="fas fa-gamepad"></i>
-                </div>
-                <h3>Real-Time Agentic Gameplay Coaching System</h3>
-                <p style="color: var(--text-secondary); margin-bottom: 15px; line-height: 1.7;">
-                    <strong style="color: var(--primary-color);">Dec 2025 - Present | AI Architect</strong><br>
-                    Architecting a multi-layered Agentic AI system for real-time strategic coaching in competitive gaming. 
-                    Developing 7-layer system flow processing game state telemetry for context-aware tactical advice with 
-                    low-latency inference.
-                </p>
-            </div>
-            <div class="skill-category">
-                <div class="category-icon">
-                    <i class="fas fa-universal-access"></i>
-                </div>
-                <h3>ViDocX: AI-Driven Accessibility Framework</h3>
-                <p style="color: var(--text-secondary); margin-bottom: 15px; line-height: 1.7;">
-                    <strong style="color: var(--primary-color);">Nov 2025 - Present | Final Year Project</strong><br>
-                    Developing an AI-powered document parsing engine to make complex academic PDFs accessible to BVI students. 
-                    Using LLMs to interpret semantic document layout and converting to navigable, screen-reader-friendly formats. 
-                    In collaboration with the Ceylon School for the Deaf and Blind, Ratmalana.
-                </p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Achievements Section -->
-<section id="achievements" class="about-section">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Achievements & <span class="gradient-text">Awards</span></h2>
-            <div class="title-underline"></div>
-        </div>
-        <div class="skills-grid">
-            <div class="skill-category">
-                <div class="category-icon">
-                    <i class="fas fa-trophy"></i>
-                </div>
-                <h3>Competition Awards</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">🥈 Runner-Up - Code With WIE 2025 (IEEE)</span>
-                    <span class="skill-tag">🥈 Runner-Up - Innov8x University Edition 2025</span>
-                    <span class="skill-tag">🏆 Best Use of Technology - Data Odyssey 2025</span>
-                    <span class="skill-tag">Finalist - Rootcode Tech Triathlon 2025</span>
-                    <span class="skill-tag">Finalist - CodeRally 6.0 (Advanced Tier)</span>
-                    <span class="skill-tag">Finalist - Mini Hackathon (UoC Stat Circle)</span>
-                    <span class="skill-tag">Finalist - Cypher 3.0 (WIE KDU)</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <div class="category-icon">
-                    <i class="fas fa-medal"></i>
-                </div>
-                <h3>Academic Excellence</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">🎓 Dean's List Awardee (GPA > 3.60)</span>
-                    <span class="skill-tag">IEEE Xtreme Global Participant - 2024</span>
-                    <span class="skill-tag">IEEE Xtreme Global Participant - 2025</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Work Experience Section -->
-<section id="work-experience" class="experience-section" style="background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-darker) 100%);">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Professional <span class="gradient-text">Experience</span></h2>
-            <div class="title-underline"></div>
-        </div>
-        <div class="experience-timeline">
-            <div class="timeline-block">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card">
-                    <span class="experience-date">Apr 2022 - Present</span>
-                    <h3>Head Coach - Debating</h3>
-                    <h4>D. S. Senanayake College, Colombo (Hybrid)</h4>
-                    <p>
-                        Leading the school debating team, responsible for training students in argument construction, logical reasoning, 
-                        rebuttal techniques, and competitive strategy. Mentoring students in leadership, teamwork, and effective communication.
-                    </p>
-                </div>
-            </div>
-            <div class="timeline-block">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card">
-                    <span class="experience-date">Jun 2022 - Jan 2023</span>
-                    <h3>Intern - Network Services Center</h3>
-                    <h4>Sampath Bank PLC, Colombo (On-site)</h4>
-                    <p>
-                        Worked within the Network Services Center supporting critical banking operations, including cheque clearance processes, 
-                        online payment transaction handling, and ATM service coordination. Gained hands-on exposure to operational reliability 
-                        and enterprise-scale financial systems.
-                    </p>
-                </div>
-            </div>
-            <div class="timeline-block">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card">
-                    <span class="experience-date">Nov 2020 - Mar 2022</span>
-                    <h3>Head Coach - Debating</h3>
-                    <h4>Mahamaya Girls' College, Kandy (Remote)</h4>
-                    <p>
-                        Led and coached the school debating team through remote training programs, focusing on analytical thinking, 
-                        case-building, and structured argument delivery. Adapted coaching methodologies to virtual environments.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Leadership Section -->
-<section id="leadership" class="skills-section">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Leadership & <span class="gradient-text">Volunteering</span></h2>
-            <div class="title-underline"></div>
-        </div>
-        <div class="skills-grid">
-            <div class="skill-category">
-                <div class="category-icon">
-                    <i class="fas fa-users"></i>
-                </div>
-                <h3>IEEE Computer Society</h3>
-                <p style="color: var(--text-secondary); margin-bottom: 15px; line-height: 1.7;">
-                    <strong style="color: var(--primary-color);">Chairperson (2025 - Present)</strong><br>
-                    Leading the IEEE Computer Society Student Branch Chapter at KDU, organizing technical workshops, competitions, and community events.
-                </p>
-            </div>
-            <div class="skill-category">
-                <div class="category-icon">
-                    <i class="fas fa-microchip"></i>
-                </div>
-                <h3>IEEE Student Branch, KDU</h3>
-                <p style="color: var(--text-secondary); margin-bottom: 15px; line-height: 1.7;">
-                    <strong style="color: var(--primary-color);">Program & Finance Team Member (2023-2025)</strong><br>
-                    Contributed to event planning, budget management, and program coordination for IEEE activities at KDU.
-                </p>
-            </div>
-            <div class="skill-category">
-                <div class="category-icon">
-                    <i class="fas fa-laptop-code"></i>
-                </div>
-                <h3>British Computer Society</h3>
-                <p style="color: var(--text-secondary); margin-bottom: 15px; line-height: 1.7;">
-                    <strong style="color: var(--primary-color);">Program Team Member (2023)</strong><br>
-                    Active member of the BCS Student Chapter at KDU, supporting technical programs and student development initiatives.
-                </p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Contact Section -->
-<section id="contact" class="contact-section">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
-            <div class="title-underline"></div>
-            <p class="section-description">Let's collaborate and build something amazing together</p>
-        </div>
-        <div class="contact-content">
-            <div class="contact-info">
-                <h3>Let's Connect</h3>
-                <p>
-                    I'm always interested in hearing about new projects and opportunities. 
-                    Whether you have a question or just want to say hi, feel free to reach out!
-                </p>
-                <div class="contact-details">
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="contact-text">
-                            <h4>Email</h4>
-                            <a href="mailto:dinukaw2002@gmail.com">dinukaw2002@gmail.com</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <div class="contact-text">
-                            <h4>Phone</h4>
-                            <a href="tel:+94767196896">+94 76 719 6896</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <div class="contact-text">
-                            <h4>Location</h4>
-                            <p>Colombo, Sri Lanka</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="social-links">
-                    <a href="https://www.linkedin.com/in/dinuka-wickramasinghe-70b111248/" target="_blank" class="social-link" title="LinkedIn">
-                        <i class="fab fa-linkedin"></i>
-                        <span>LinkedIn</span>
-                    </a>
-                    <a href="https://github.com/Wicky2002" target="_blank" class="social-link" title="GitHub">
-                        <i class="fab fa-github"></i>
-                        <span>GitHub</span>
-                    </a>
-                </div>
-            </div>
-            <div class="contact-form-wrapper">
-                <form name="submit-to-google-sheet" class="contact-form">
-                    <div class="form-group">
-                        <input type="text" name="Name" placeholder="Your Name" required>
-                        <i class="fas fa-user"></i>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" name="Email" placeholder="Your Email" required>
-                        <i class="fas fa-envelope"></i>
-                    </div>
-                    <div class="form-group">
-                        <input type="text" name="Subject" placeholder="Subject" required>
-                        <i class="fas fa-tag"></i>
-                    </div>
-                    <div class="form-group">
-                        <textarea name="Message" rows="6" placeholder="Your Message" required></textarea>
-                        <i class="fas fa-comment"></i>
-                    </div>
-                    <button type="submit" class="btn btn-primary">
-                        <span>Send Message</span>
-                        <i class="fas fa-paper-plane"></i>
-                    </button>
-                </form>
-                <span id="msg"></span>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Footer -->
-<footer class="footer">
-    <div class="container">
-        <div class="footer-content">
-            <div class="footer-logo">
-                <span class="logo-bracket">&lt;</span>
-                <span class="logo-text">DW</span>
-                <span class="logo-bracket">/&gt;</span>
-            </div>
-            <p class="footer-text">
-                Designed & Built by <span class="gradient-text">Dinuka Wickramasinghe</span>
-            </p>
-            <p class="footer-copyright">
-                © 2026 All rights reserved.
-            </p>
-        </div>
-    </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Dinuka Wickramasinghe, <span id="year">2026</span></p>
+  </div>
 </footer>
-
-<!-- Scroll to Top Button -->
-<button id="scrollTop" class="scroll-top">
-    <i class="fas fa-arrow-up"></i>
-</button>
-
-<!-- Scripts -->
-<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-<script>
-    // Particles.js Configuration
-    particlesJS('particles-js', {
-        particles: {
-            number: { value: 80, density: { enable: true, value_area: 800 } },
-            color: { value: '#00d9ff' },
-            shape: { type: 'circle' },
-            opacity: { value: 0.5, random: false },
-            size: { value: 3, random: true },
-            line_linked: {
-                enable: true,
-                distance: 150,
-                color: '#00d9ff',
-                opacity: 0.4,
-                width: 1
-            },
-            move: {
-                enable: true,
-                speed: 2,
-                direction: 'none',
-                random: false,
-                straight: false,
-                out_mode: 'out',
-                bounce: false
-            }
-        },
-        interactivity: {
-            detect_on: 'canvas',
-            events: {
-                onhover: { enable: true, mode: 'repulse' },
-                onclick: { enable: true, mode: 'push' },
-                resize: true
-            }
-        },
-        retina_detect: true
-    });
-
-    // Typing Animation
-    const typingTexts = [
-        'Computer Science Student',
-        'AI & ML Enthusiast',
-        'Full-Stack Developer',
-        'Cybersecurity Researcher',
-        'Problem Solver'
-    ];
-    let textIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    const typingElement = document.querySelector('.typing-text');
-    
-    function type() {
-        const currentText = typingTexts[textIndex];
-        
-        if (isDeleting) {
-            typingElement.textContent = currentText.substring(0, charIndex - 1);
-            charIndex--;
-        } else {
-            typingElement.textContent = currentText.substring(0, charIndex + 1);
-            charIndex++;
-        }
-        
-        if (!isDeleting && charIndex === currentText.length) {
-            isDeleting = true;
-            setTimeout(type, 2000);
-        } else if (isDeleting && charIndex === 0) {
-            isDeleting = false;
-            textIndex = (textIndex + 1) % typingTexts.length;
-            setTimeout(type, 500);
-        } else {
-            setTimeout(type, isDeleting ? 50 : 100);
-        }
-    }
-    
-    type();
-
-    // Smooth Scrolling
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        });
-    });
-
-    // Navbar Scroll Effect
-    const navbar = document.querySelector('.navbar');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 100) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-    });
-
-    // Scroll to Top Button
-    const scrollTopBtn = document.getElementById('scrollTop');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 500) {
-            scrollTopBtn.classList.add('visible');
-        } else {
-            scrollTopBtn.classList.remove('visible');
-        }
-    });
-
-    scrollTopBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    // Mobile Menu
-    function openmenu() {
-        const menu = document.getElementById("sidemenu");
-        const menuToggle = document.querySelector('.menu-toggle');
-        menu.style.right = "0";
-        menu.setAttribute('aria-hidden', 'false');
-        if (menuToggle) menuToggle.setAttribute('aria-expanded', 'true');
-        document.body.style.overflow = 'hidden'; // Prevent body scroll when menu is open
-    }
-    
-    function closemenu() {
-        const menu = document.getElementById("sidemenu");
-        const menuToggle = document.querySelector('.menu-toggle');
-        menu.style.right = "-250px";
-        menu.setAttribute('aria-hidden', 'true');
-        if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-    }
-    
-    // Close menu on escape key
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            closemenu();
-        }
-    });
-    
-    // Close menu when clicking outside
-    document.addEventListener('click', (e) => {
-        const menu = document.getElementById('sidemenu');
-        const menuToggle = document.querySelector('.menu-toggle');
-        if (menu.style.right === '0px' && !menu.contains(e.target) && !menuToggle.contains(e.target)) {
-            closemenu();
-        }
-    });
-
-    // Form Validation and Submission
-    const scriptURL = '< add your own link here >';
-    const form = document.forms['submit-to-google-sheet'];
-    const msg = document.getElementById("msg");
-    
-    // Form validation function
-    function validateForm(formData) {
-        const name = formData.get('Name');
-        const email = formData.get('Email');
-        const message = formData.get('Message');
-        
-        if (!name || name.trim().length < 2) {
-            return { valid: false, message: 'Please enter a valid name (at least 2 characters)' };
-        }
-        
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!email || !emailRegex.test(email)) {
-            return { valid: false, message: 'Please enter a valid email address' };
-        }
-        
-        if (!message || message.trim().length < 10) {
-            return { valid: false, message: 'Please enter a message (at least 10 characters)' };
-        }
-        
-        return { valid: true };
-    }
-  
-    form.addEventListener('submit', e => {
-        e.preventDefault();
-        
-        const formData = new FormData(form);
-        const validation = validateForm(formData);
-        
-        if (!validation.valid) {
-            msg.innerHTML = "✗ " + validation.message;
-            msg.style.color = "#ff4444";
-            return;
-        }
-        
-        // Show loading state
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const originalBtnText = submitBtn.innerHTML;
-        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-        submitBtn.disabled = true;
-        
-        fetch(scriptURL, { method: 'POST', body: formData})
-            .then(response => {
-                msg.innerHTML = "✓ Message sent successfully! I'll get back to you soon.";
-                msg.style.color = "#00ff88";
-                setTimeout(function(){
-                    msg.innerHTML = "";
-                }, 5000);
-                form.reset();
-            })
-            .catch(error => {
-                msg.innerHTML = "✗ Error sending message. Please try again.";
-                msg.style.color = "#ff4444";
-                console.error('Error!', error.message);
-            })
-            .finally(() => {
-                submitBtn.innerHTML = originalBtnText;
-                submitBtn.disabled = false;
-            });
-    });
-
-    // Intersection Observer for Animations
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -100px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('animate-in');
-            }
-        });
-    }, observerOptions);
-
-    document.querySelectorAll('.project-card, .skill-category, .timeline-block, .contact-item').forEach(el => {
-        observer.observe(el);
-    });
-    
-    // Loading Screen
-    window.addEventListener('load', () => {
-        const loadingScreen = document.getElementById('loading-screen');
-        setTimeout(() => {
-            loadingScreen.style.opacity = '0';
-            setTimeout(() => {
-                loadingScreen.style.display = 'none';
-                // Trigger initial animations
-                document.body.classList.add('loaded');
-            }, 500);
-        }, 500);
-    });
-    
-    // Enhanced Scroll Reveal Animation
-    const revealElements = document.querySelectorAll('.project-card, .skill-category, .timeline-block, .about-content, .contact-item');
-    
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry, index) => {
-            if (entry.isIntersecting) {
-                setTimeout(() => {
-                    entry.target.classList.add('scroll-reveal', 'active');
-                }, index * 100); // Stagger the animations
-                revealObserver.unobserve(entry.target);
-            }
-        });
-    }, {
-        threshold: 0.15,
-        rootMargin: '0px 0px -50px 0px'
-    });
-    
-    revealElements.forEach(el => {
-        el.classList.add('scroll-reveal');
-        revealObserver.observe(el);
-    });
-    
-    // Parallax Effect
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-        if (!ticking) {
-            window.requestAnimationFrame(() => {
-                const scrolled = window.pageYOffset;
-                const parallaxElements = document.querySelectorAll('.hero-image, .about-image');
-                
-                parallaxElements.forEach(el => {
-                    const speed = 0.5;
-                    el.style.transform = `translateY(${scrolled * speed}px)`;
-                });
-                
-                ticking = false;
-            });
-            ticking = true;
-        }
-    });
-    
-    // Magnetic Button Effect
-    const magneticButtons = document.querySelectorAll('.btn-primary, .btn-secondary');
-    
-    magneticButtons.forEach(btn => {
-        btn.classList.add('btn-magnetic');
-        
-        btn.addEventListener('mousemove', (e) => {
-            const rect = btn.getBoundingClientRect();
-            const x = e.clientX - rect.left - rect.width / 2;
-            const y = e.clientY - rect.top - rect.height / 2;
-            
-            btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px) scale(1.03)`;
-        });
-        
-        btn.addEventListener('mouseleave', () => {
-            btn.style.transform = 'translate(0, 0) scale(1)';
-        });
-    });
-    
-    // Enhanced Card Tilt Effect
-    const cards = document.querySelectorAll('.project-card');
-    
-    cards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            
-            const rotateX = (y - centerY) / 10;
-            const rotateY = (centerX - x) / 10;
-            
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
-        });
-        
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
-        });
-    });
-    
-    // Ripple Effect
-    const rippleElements = document.querySelectorAll('.btn, .project-card, .skill-tag');
-    
-    rippleElements.forEach(el => {
-        el.classList.add('ripple');
-    });
-    
-    // Smooth Color Transitions for Skill Tags
-    const skillTags = document.querySelectorAll('.skill-tag');
-    
-    skillTags.forEach((tag, index) => {
-        tag.style.animationDelay = `${index * 0.05}s`;
-    });
-    
-    // Performance: Debounce scroll events
-    function debounce(func, wait) {
-        let timeout;
-        return function executedFunction(...args) {
-            const later = () => {
-                clearTimeout(timeout);
-                func(...args);
-            };
-            clearTimeout(timeout);
-            timeout = setTimeout(later, wait);
-        };
-    }
-    
-    // Enhanced Navbar with debounced scroll
-    const handleNavbarScroll = debounce(() => {
-        const navbar = document.querySelector('.navbar');
-        if (window.scrollY > 100) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-    }, 10);
-    
-    window.addEventListener('scroll', handleNavbarScroll);
-    
-    // Add particle effect class to interactive elements
-    document.querySelectorAll('.hero-social a, .contact-social a').forEach(el => {
-        el.classList.add('particle-effect');
-    });
-    
-    // Preload critical images
-    const criticalImages = ['images/profile.jpg', 'images/about-me.jpg'];
-    criticalImages.forEach(src => {
-        const img = new Image();
-        img.src = src;
-    });
-    
-    // Prevent right-click on images (optional protection)
-    document.addEventListener('contextmenu', (e) => {
-        if (e.target.tagName === 'IMG') {
-            e.preventDefault();
-        }
-    });
-    
-    // Add smooth hover effects for touch devices
-    if ('ontouchstart' in window) {
-        document.querySelectorAll('.project-card, .btn, .hero-social a').forEach(el => {
-            el.addEventListener('touchstart', function() {
-                this.classList.add('touch-active');
-            });
-            el.addEventListener('touchend', function() {
-                setTimeout(() => this.classList.remove('touch-active'), 300);
-            });
-        });
-    }
-    
-    // Console Easter Egg
-    console.log('%c👋 Hi there, Developer!', 'color: #00f5ff; font-size: 20px; font-weight: bold;');
-    console.log('%cInterested in how this portfolio was built?', 'color: #8b5cf6; font-size: 14px;');
-    console.log('%cFeel free to reach out: dinukaw2002@gmail.com', 'color: #10d989; font-size: 14px;');
-    
-    // Custom Cursor Effect
-    const cursorDot = document.querySelector('.cursor-dot');
-    const cursorOutline = document.querySelector('.cursor-outline');
-    const spotlight = document.querySelector('.spotlight');
-    
-    if (cursorDot && cursorOutline && spotlight) {
-        let mouseX = 0, mouseY = 0;
-        let outlineX = 0, outlineY = 0;
-        
-        document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            
-            // Update cursor dot immediately
-            cursorDot.style.left = mouseX + 'px';
-            cursorDot.style.top = mouseY + 'px';
-            
-            // Update spotlight
-            spotlight.style.left = (mouseX - 300) + 'px';
-            spotlight.style.top = (mouseY - 300) + 'px';
-        });
-        
-        // Smooth cursor outline animation
-        function animateOutline() {
-            outlineX += (mouseX - outlineX) * 0.15;
-            outlineY += (mouseY - outlineY) * 0.15;
-            
-            cursorOutline.style.left = (outlineX - 20) + 'px';
-            cursorOutline.style.top = (outlineY - 20) + 'px';
-            
-            requestAnimationFrame(animateOutline);
-        }
-        animateOutline();
-        
-        // Cursor hover effects
-        const interactiveElements = document.querySelectorAll('a, button, .btn, .project-card, .skill-tag');
-        
-        interactiveElements.forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                cursorDot.style.transform = 'scale(2)';
-                cursorOutline.style.transform = 'scale(1.5)';
-                cursorOutline.style.borderColor = '#ff1f8e';
-            });
-            
-            el.addEventListener('mouseleave', () => {
-                cursorDot.style.transform = 'scale(1)';
-                cursorOutline.style.transform = 'scale(1)';
-                cursorOutline.style.borderColor = '#00f5ff';
-            });
-        });
-        
-        // Hide default cursor on desktop
-        if (window.innerWidth > 768) {
-            document.body.style.cursor = 'none';
-            interactiveElements.forEach(el => {
-                el.style.cursor = 'none';
-            });
-        }
-    }
-    
-    // Stagger Animation for Skill Categories
-    const skillCategories = document.querySelectorAll('.skill-category');
-    skillCategories.forEach((cat, index) => {
-        cat.classList.add('stagger-item');
-        cat.style.animationDelay = `${index * 0.15}s`;
-    });
-    
-    // Add wave animation to hero greeting
-    const heroGreeting = document.querySelector('.hero-greeting');
-    if (heroGreeting) {
-        heroGreeting.classList.add('wave-animation');
-    }
-    
-    // Cyber grid for about section
-    const aboutSection = document.querySelector('.about-section');
-    if (aboutSection) {
-        aboutSection.classList.add('cyber-grid');
-    }
-    
-    // Enhanced scroll progress indicator
-    window.addEventListener('scroll', () => {
-        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        const scrolled = (winScroll / height) * 100;
-        
-        // Create or update progress bar
-        let progressBar = document.querySelector('.scroll-progress');
-        if (!progressBar) {
-            progressBar = document.createElement('div');
-            progressBar.className = 'progress-bar scroll-progress';
-            progressBar.style.cssText = 'position: fixed; top: 0; left: 0; height: 3px; z-index: 9999; transition: width 0.1s ease;';
-            document.body.appendChild(progressBar);
-        }
-        progressBar.style.width = scrolled + '%';
-    });
-    
-    // Glitch effect on logo click
-    const logo = document.querySelector('.logo');
-    if (logo) {
-        logo.classList.add('glitch-effect');
-        logo.addEventListener('click', () => {
-            logo.style.animation = 'glitch 0.3s ease';
-            setTimeout(() => {
-                logo.style.animation = '';
-            }, 300);
-        });
-    }
-    
-    // Add gradient borders to project cards
-    const projectCards = document.querySelectorAll('.project-card');
-    projectCards.forEach(card => {
-        card.classList.add('gradient-border');
-    });
-    
-    // Intersection observer for fade-in animations
-    const fadeInElements = document.querySelectorAll('.timeline-card, .about-image-wrapper');
-    const fadeInObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
-                fadeInObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.2 });
-    
-    fadeInElements.forEach(el => {
-        fadeInObserver.observe(el);
-    });
-    
-    // Performance monitoring
-    if ('PerformanceObserver' in window) {
-        const perfObserver = new PerformanceObserver((list) => {
-            for (const entry of list.getEntries()) {
-                if (entry.duration > 50) {
-                    console.log('Long task detected:', entry.duration.toFixed(2) + 'ms');
-                }
-            }
-        });
-        perfObserver.observe({ entryTypes: ['longtask'] });
-    }
-
-
-</script>
 </body>
 </html>
