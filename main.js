@@ -272,6 +272,35 @@
     }
   }
 
+  // ----- Current section in the nav -----
+  // Marks the nav link for the section crossing a line just below the header.
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-list a[href^="#"]'));
+  var tracked = navLinks.map(function (a) {
+    return document.getElementById(a.getAttribute("href").slice(1));
+  });
+  if ("IntersectionObserver" in window && tracked.every(Boolean)) {
+    var inView = new Map();
+    var mark = function () {
+      var current = null;
+      tracked.forEach(function (sec) { if (inView.get(sec) && !sec.hidden) current = current || sec; });
+      // The last section is too short to reach the line, so mark it at the very bottom.
+      var root = document.documentElement;
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= root.scrollHeight - 2) {
+        current = tracked[tracked.length - 1];
+      }
+      navLinks.forEach(function (a, i) {
+        if (tracked[i] === current) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    };
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { inView.set(e.target, e.isIntersecting); });
+      mark();
+    }, { rootMargin: "-80px 0px -55% 0px" });
+    tracked.forEach(function (sec) { spy.observe(sec); });
+    window.addEventListener("scroll", mark, { passive: true });
+  }
+
   // ----- Footer year -----
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
