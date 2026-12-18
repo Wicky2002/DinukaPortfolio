@@ -11,6 +11,12 @@
   --accent-hover: #163A61;
   --placeholder: #E6E2DA;
 
+  /* Ambient background: two soft colour washes that drift slowly, over a faint dot texture. */
+  --wash-1: rgba(31, 75, 122, 0.18);
+  --wash-2: rgba(201, 138, 62, 0.17);
+  --wash-3: rgba(46, 125, 110, 0.12);
+  --dot: rgba(29, 28, 26, 0.07);
+
   --font-serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
   --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
@@ -40,14 +46,19 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1A1917;
-    --bg-raised: #23221F;
+    --bg: #1A1C21;
+    --bg-raised: #23262C;
     --text: #E9E6E0;
-    --muted: #A8A39A;
-    --rule: #34322E;
+    --muted: #A9A6A0;
+    --rule: #33373E;
     --accent: #8DB4E2;
     --accent-hover: #B3CDEC;
-    --placeholder: #2C2A27;
+    --placeholder: #2A2D33;
+
+    --wash-1: rgba(96, 148, 214, 0.19);
+    --wash-2: rgba(214, 158, 92, 0.12);
+    --wash-3: rgba(80, 170, 150, 0.09);
+    --dot: rgba(233, 230, 224, 0.06);
   }
 }
 
@@ -64,9 +75,15 @@ html {
   html { scroll-behavior: smooth; }
 }
 
+html { overflow-x: clip; }
+
 body {
   margin: 0;
-  background: var(--bg);
+  position: relative;
+  isolation: isolate;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.4px);
+  background-size: 24px 24px;
   color: var(--text);
   font-family: var(--font-sans);
   font-size: var(--fs-base);
@@ -74,6 +91,51 @@ body {
   font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
   overflow-wrap: break-word;
+}
+
+/* ---------- Ambient background ----------
+   Two large, soft colour washes drift slowly behind the content.
+   Only transform is animated (no repaints); motion stops for visitors
+   who prefer reduced motion, leaving the washes in place. */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  width: 90vmax;
+  height: 90vmax;
+  border-radius: 50%;
+  will-change: transform;
+}
+body::before {
+  top: -45vmax;
+  left: -35vmax;
+  background:
+    radial-gradient(closest-side, var(--wash-1), transparent),
+    radial-gradient(closest-side at 70% 80%, var(--wash-3), transparent);
+  animation: drift-a 38s ease-in-out infinite alternate;
+}
+body::after {
+  bottom: -50vmax;
+  right: -40vmax;
+  background: radial-gradient(closest-side, var(--wash-2), transparent);
+  animation: drift-b 46s ease-in-out infinite alternate;
+}
+
+@keyframes drift-a {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(22vw, 18vh, 0) scale(1.12); }
+  100% { transform: translate3d(8vw, 42vh, 0) scale(0.95); }
+}
+@keyframes drift-b {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-26vw, -20vh, 0) scale(1.1); }
+  100% { transform: translate3d(-10vw, -46vh, 0) scale(0.96); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none; }
 }
 
 h1, h2, h3 {
@@ -147,9 +209,13 @@ main:focus { outline: none; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--rule);
 }
+/* The open mobile menu stays solid so its links read clearly. */
+.js .nav-list.is-open { background: var(--bg); }
 
 .site-header .wrap { max-width: calc(62rem + 2 * var(--gutter)); }
 
@@ -843,4 +909,5 @@ html:not(.js) .album-track > li { transform: none; opacity: 1; }
   .site-header, .skip-link, .actions, .show-all, .albums, .photo { display: none !important; }
   .is-collapsed > .is-extra { display: list-item !important; }
   body { background: #fff; color: #000; }
+  body::before, body::after { display: none; }
 }
